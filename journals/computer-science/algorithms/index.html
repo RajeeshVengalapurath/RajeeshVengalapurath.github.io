@@ -144,5 +144,13 @@
             <td>Solves a problem iteratively, starting with the smallest subproblems and building up to the final solution using tabulation (storing results in a table).</td>
         </tr>
     </table>
+    <h2>Conceptual Insights</h2>
+    <ul>
+        <li>Big O notation measures the rate of growth, not the actual execution time</li>
+        <li>Big O (O) represents the upper bound, Big Theta (Θ) the tight bound, and Big Omega (Ω) the lower bound of an algorithm's growth rate. Big O is preferred because it helps evaluate worst-case performance, ensuring predictable upper limits as input size increases.</li>
+        <li>Constants are ignored in Big O, because it measures how execution time grows with input size, not exact execution time.</li>
+        <li>When you see an algorithm with multiple recursive calls, you’re looking at exponential runtime. Eg. O(2<sup>n</sup>)</li>
+        <li>Logarithms are important in algorithm analysis because each step halves the search space, resulting in O(log n) complexity, as in Binary Search and balanced binary trees.</li>
+    </ul>
 </body>
 </html>

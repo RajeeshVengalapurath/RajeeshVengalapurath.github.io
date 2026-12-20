@@ -208,5 +208,16 @@
     <p>log<sub>2</sub> 1024 = 10</p>
     <p>It takes approximately 10 halvings to reduce the search space to one element.<br>This is why Binary Search has a time complexity of:</p>
     <p>O(log n)</p>
+    <h2>Amortized time</h2>
+    <p>The average time per operation over a sequence of operations, even if individual operations have varying costs.</p>
+    <p>Dynamic Array (e.g., C# List&lt;T&gt;):</p>
+    <p>
+        When an array becomes full, it doubles its capacity.<br>
+        &emsp;&emsp;Most insertions: O(1)<br>
+        &emsp;&emsp;Occasional resizing: O(n) (copying all elements)<br>
+        &emsp;&emsp;Average cost over many insertions: O(1) amortized time
+    </p>
+    <p>Example: Inserting 1,000 elements takes O(1) amortized time per insertion, even though some individual insertions take O(n).</p>
+    
 </body>
 </html>

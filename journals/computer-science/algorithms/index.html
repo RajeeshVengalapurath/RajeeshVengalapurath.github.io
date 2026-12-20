@@ -248,5 +248,13 @@
     <p>Operations: approximately 2n→O(n)</p>
     <p>Constants are ignored because Big O measures growth rate, not exact operations. As n becomes sufficiently large, the growth rate matters more than the constant multiplier.</p>
     <p>In short: Big O focuses on scalability, not absolute speed.</p>
+    <h2>Exponential time vs logarithm bases</h2>
+    <p>Logarithm bases can be ignored because they differ only by a constant factor, but exponents cannot because they change the order of growth (time complexity).</p>
+    <p>For example:</p>
+    <p>O(log<sub>2</sub> n)=O(log<sub>10</sub> n) because they differ only by a constant factor.</p>
+    <p>O(n<sup>2</sup>)&ne;O(n<sup>3</sup>) because their growth rates are fundamentally different.</p>
+    <p>Example: For (n=100):</p>
+    <p>(n<sup>2</sup>=10,000)</p>
+    <p>(n<sup>3</sup>=1,000,000)</p>
 </body>
 </html>

@@ -218,6 +218,35 @@
         &emsp;&emsp;Average cost over many insertions: O(1) amortized time
     </p>
     <p>Example: Inserting 1,000 elements takes O(1) amortized time per insertion, even though some individual insertions take O(n).</p>
-    
+    <h2>Why Constants are ignored in Big O</h2>
+    <p>Constants are ignored in Big O because Big O measures how an algorithm's execution time grows as input size increases, not its exact execution time.</p>
+    <h3>Example 1</h3>
+    <div style="font-family: monospace;">
+        for (int i = 0; i &lt; n; i++)<br>
+        <span style="padding-left: 2em;">Console.WriteLine(i);</span>
+    </div>
+    <p>Operations: approximately n → O(n)</p>
+    <h3>Example 2</h3>
+    <div style="font-family: monospace;">
+        for (int i = 0; i &lt; n; i++)<br>
+        {<br>
+        <span style="padding-left: 2em;">Console.WriteLine(i);</span><br>
+        <span style="padding-left: 2em;">Console.WriteLine(i);</span><br>
+        <span style="padding-left: 2em;">Console.WriteLine(i);</span><br>
+        <span style="padding-left: 2em;">Console.WriteLine(i);</span><br>
+        <span style="padding-left: 2em;">Console.WriteLine(i);</span><br>
+        }
+    </div>
+    <p>Operations: approximately 5n→O(n)</p>
+    <h3>Example 3</h3>
+    <div style="font-family: monospace;">
+        for (int i = 0; i &lt; n; i++)<br>
+        <span style="padding-left: 2em;">Console.WriteLine(i);</span><br><br>
+        for (int i = 0; i &lt; n; i++)<br>
+        <span style="padding-left: 2em;">Console.WriteLine(i);</span>
+    </div>
+    <p>Operations: approximately 2n→O(n)</p>
+    <p>Constants are ignored because Big O measures growth rate, not exact operations. As n becomes sufficiently large, the growth rate matters more than the constant multiplier.</p>
+    <p>In short: Big O focuses on scalability, not absolute speed.</p>
 </body>
 </html>

@@ -256,5 +256,30 @@
     <p>Example: For (n=100):</p>
     <p>(n<sup>2</sup>=10,000)</p>
     <p>(n<sup>3</sup>=1,000,000)</p>
+    <h2>Drop non-dominant terms</h2>
+    <p>Drop non-dominant terms means ignoring lower-growth terms in a Big O expression because the fastest-growing term dominates as n becomes large.</p>
+    <p>Example:</p>
+    <p>O(n<sup>2</sup>+5n+10)=O(n<sup>2</sup>)</p>
+    <p>O(n<sup>2</sup>+n)=O(n<sup>2</sup>)</p>
+    <p>O(n+log n)=O(n)</p>
+    <p>O(5✕2<sup>n</sup>+1000n<sup>100</sup>)=O(2<sup>n</sup>)</p>
+    <h2>Multipart algorithms</h2>
+    <p>Algorithms with multiple operations or loops.</p>
+    <h3>Addition</h3>
+    <p>Sequential operations. Add their complexities O(A+B).</p>
+    <div style="font-family: monospace;">
+        for(int a : arrA)<br>
+        <span style="padding-left: 2em;">print(a)</span><br><br>
+        for(int b : arrB)<br>
+        <span style="padding-left: 2em;">print(b)</span>
+    </div>
+    <h3>Multiplication</h3>
+    <p>Nested operations. Multiply their complexities O(A✕B).</p>
+    <div style="font-family: monospace;">
+        for(int a : arrA)<br>
+        <span style="padding-left: 2em;">for(int b : arrB)</span><br>
+        <span style="padding-left: 4em;">print(a + ", " + b)</span>
+    </div>
+    
 </body>
 </html>

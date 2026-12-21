@@ -322,5 +322,26 @@
         <span style="padding-left: 2em;">return memo[n] = Fib(n - 1) + Fib(n - 2);</span><br>
         }
     </div>
+    <table style="margin-top: 12px;">
+        <tr>
+            <th style="text-align: left;">Without memoization</th>
+            <th style="text-align: left;">With memoization</th>
+        </tr>
+        <tr>
+            <td>Recalculates results</td>
+            <td>Reuses stored results</td>
+        </tr>
+        <tr>
+            <td>Exponential time: O(2<sup>n</sup>)</td>
+            <td>Linear time: O(n)</td>
+        </tr>
+        <tr>
+            <td>No result caching</td>
+            <td>Uses a cache</td>
+        </tr>
+    </table>
+    <p>In one line: Memoization = Caching function results to avoid redundant calculations.<br>
+        Remember: Memoization is a top-down Dynamic Programming technique.
+    </p>
 </body>
 </html>

@@ -373,5 +373,68 @@
         <span style="padding-left: 2em;">Memoization = Top-Down DP.</span><br>
         <span style="padding-left: 2em;">Tabulation = Bottom-Up DP.</span>
     </p>
+    <h2>Thinking Recursively</h2>
+    <p>The key to solving a problem recursively is to stop thinking about solving the entire problem and instead think about solving a smaller version of the same problem.</p>
+    <p>Use this five-step approach.</p>
+        <p>How to think recursively<br>
+        <span style="padding-left: 2em;">1. Identify the problem: What exactly do you need to solve?</span><br>
+        <span style="padding-left: 2em;">2. Find the base case: What is the simplest input for which you already know the answer?</span><br>
+        <span style="padding-left: 2em;">3. Break it down: How can you express the problem in terms of a smaller instance of itself?</span><br>
+        <span style="padding-left: 2em;">4. Make the recursive call: Assume the smaller instance can be solved correctly.</span><br>
+        <span style="padding-left: 2em;">5. Combine the results: How can you use the smaller result to solve the original problem?</span>
+    </p>
+    <p>Example: Calculate the factorial of n</p>
+    <p>n!=n✕(n-1)!</p>
+    <div style="font-family: monospace;">
+        int Factorial(int n)<br>
+        {<br>
+        <span style="padding-left: 2em;">if (n &lt;= 1) return 1; &nbsp;&nbsp;// Base case</span><br>
+        <span style="padding-left: 2em;">return n * Factorial(n - 1); // Recursive case</span><br>
+        }
+    </div>
+    <table style="margin-top: 12px;">
+        <tr>
+            <th style="text-align: left;">Step</th>
+            <th style="text-align: left;">Question</th>
+            <th style="text-align: left;">Answer</th>
+        </tr>
+        <tr>
+            <td>Problem</td>
+            <td>What do I need?</td>
+            <td>Calculate n!</td>
+        </tr>
+        <tr>
+            <td>Base case</td>
+            <td>When can I stop?</td>
+            <td>n = 1</td>
+        </tr>
+        <tr>
+            <td>Smaller problem</td>
+            <td>Can I reduce it?</td>
+            <td>Calculate (n-1)!</td>
+        </tr>
+        <tr>
+            <td>Recursive call</td>
+            <td>How?</td>
+            <td>Factorial(n-1)</td>
+        </tr>
+        <tr>
+            <td>Combine</td>
+            <td>How do I get the answer?</td>
+            <td>Multiply by n</td>
+        </tr>
+    </table>
+    <p>The most important mental model</p>
+    <p>
+        When designing a recursive solution, ask yourself three questions:<br>
+        <span style="padding-left: 2em;">1. What is the smallest problem I can solve directly?</span><br>
+        <span style="padding-left: 2em;">2. How can I reduce the current problem to a smaller version of itself?</span><br>
+        <span style="padding-left: 2em;">3. Assuming the smaller problem is already solved, how do I construct my answer?</span>
+    </p>
+    <div style="border: 1px solid #ccc; border-radius: 8px; padding: 12px; margin: 12px 0;">
+        <strong>Remember this principle:</strong><br><br>
+        Don't try to mentally execute every recursive call. Trust that the recursive call solves the smaller problem correctly. Focus on defining the relationship between the current problem and the smaller problem.
+    </div>
+    <p>This is called recursive thinking. Mastering this mental model is more important than memorising recursive code patterns.</p>
 </body>
 </html>

@@ -280,6 +280,25 @@
         <span style="padding-left: 2em;">for(int b : arrB)</span><br>
         <span style="padding-left: 4em;">print(a + ", " + b)</span>
     </div>
-    
+    <h2>Recursive runtime</h2>
+    <p>The time complexity of an algorithm that calls itself, determined by the number and cost of recursive calls.</p>
+    <h3>Example: Binary Search</h3>
+    <p>T(n)=T(n/2)+O(1)=O(log n)</p>
+    <p>Each recursive call halves the input size.</p>
+    <h3>Example 2</h3>
+    <div style="font-family: monospace;">
+        int f(int n) {<br>
+        <span style="padding-left: 2em;">if(n &lt;= 1){</span><br>
+        <span style="padding-left: 4em;">return 1;</span><br>
+        <span style="padding-left: 2em;">}</span><br>
+        <span style="padding-left: 2em;">return f(n-1) + f(n-1);</span><br>
+        }
+    </div>
+    <p><u>Time Complexity</u>: O(2<sup>n</sup>)</p>
+    <p>Each call makes two recursive calls, each with input n-1.</p>
+    <p>Recurrence:</p>
+    <p>T(n)=2T(n-1)+O(1)</p>
+    <p>The recursion tree doubles at every level, resulting in exponential growth.</p>
+    <p><u>Space Complexity</u>: O(n) (maximum recursion depth).</p>
 </body>
 </html>

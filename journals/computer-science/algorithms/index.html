@@ -300,5 +300,27 @@
     <p>T(n)=2T(n-1)+O(1)</p>
     <p>The recursion tree doubles at every level, resulting in exponential growth.</p>
     <p><u>Space Complexity</u>: O(n) (maximum recursion depth).</p>
+    <h2>Memoization</h2>
+    <p>Memoization is an optimization technique in which an algorithm stores the results of previously computed function calls and reuses them instead of recalculating them.</p>
+    <h3>Example: Fibonacci</h3>
+    <p><u>Without memoization (recursive)</u>: O(2<sup>n</sup>)</p>
+    <div style="font-family: monospace;">
+        int Fib(int n)<br>
+        {<br>
+        <span style="padding-left: 2em;">if (n &lt;= 1) return n;</span><br>
+        <span style="padding-left: 2em;">return Fib(n - 1) + Fib(n - 2);</span><br>
+        }
+    </div>
+    <p><u>With memoization (top-down DP)</u>: O(n)</p>
+    <div style="font-family: monospace;">
+        Dictionary&lt;int, int&gt; memo = new();<br><br>
+        int Fib(int n)<br>
+        {<br>
+        <span style="padding-left: 2em;">if (n &lt;= 1) return n;</span><br>
+        <span style="padding-left: 2em;">if (memo.ContainsKey(n))</span><br>
+        <span style="padding-left: 4em;">return memo[n];</span><br>
+        <span style="padding-left: 2em;">return memo[n] = Fib(n - 1) + Fib(n - 2);</span><br>
+        }
+    </div>
 </body>
 </html>

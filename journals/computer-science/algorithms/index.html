@@ -448,5 +448,18 @@
         }
     </div>
     <p>Time Complexity: O(&radic;n)</p>
+    <h3>Compute n! (n factorial)</h3>
+    <div style="font-family: monospace;">
+        int factorial(int n){<br>
+        <span style="padding-left: 2em;">if(n &lt; 0){</span><br>
+        <span style="padding-left: 4em;">return -1;</span><br>
+        <span style="padding-left: 2em;">} else if(n == 0) {</span><br>
+        <span style="padding-left: 4em;">return 1;</span><br>
+        <span style="padding-left: 2em;">} else {</span><br>
+        <span style="padding-left: 4em;">return n * factorial(n-1);</span><br>
+        <span style="padding-left: 2em;">}</span><br>
+        }
+    </div>
+    <p>Time Complexity: O(n)</p>
 </body>
 </html>

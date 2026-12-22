@@ -77,7 +77,41 @@
             computational thinking and problem-solving techniques.
         </p>
     </div>
-    <h2>Definitions</h2>
+
+    <nav>
+        <h2>Contents</h2>
+        <ul>
+            <li><a href="#definitions">Definitions</a></li>
+            <li><a href="#conceptual-insights">Conceptual Insights</a></li>
+            <li><a href="#polynomial">Polynomial</a></li>
+            <li><a href="#prime-numbers">Prime Numbers</a></li>
+            <li><a href="#big-o-complexity-classes">Big O Complexity Classes</a></li>
+            <li><a href="#logarithms">Why are logarithms useful in computer science?</a></li>
+            <li><a href="#amortized-time">Amortized Time</a></li>
+            <li><a href="#constants">Why Constants are Ignored in Big O</a></li>
+            <li><a href="#exponential-time">Exponential Time vs. Logarithm Bases</a></li>
+            <li><a href="#non-dominant-terms">Drop Non-Dominant Terms</a></li>
+            <li><a href="#multipart-algorithms">Multipart Algorithms</a></li>
+            <li><a href="#recursive-runtime">Recursive Runtime</a></li>
+            <li><a href="#memoization">Memoization</a></li>
+            <li><a href="#dynamic-programming">Dynamic Programming</a></li>
+            <li><a href="#top-down-dynamic-programming">Top-Down Dynamic Programming</a></li>
+            <li><a href="#bottom-up-dynamic-programming">Bottom-Up Dynamic Programming</a></li>
+            <li><a href="#top-down-bottom-up">Top-Down vs. Bottom-Up</a></li>
+            <li><a href="#thinking-recursively">Thinking Recursively</a></li>
+            <li><a href="#problems">Problems</a>
+                <ul>
+                    <li><a href="#prime-checking">1. Check if a number is prime</a></li>
+                    <li><a href="#factorial">2. Compute n! (n factorial)</a></li>
+                    <li><a href="#fibonacci">3. Compute the n<sup>th</sup> Fibonacci number</a></li>
+                    <li><a href="#integer-division">4. Integer Division</a></li>
+                    <li><a href="#sum-of-digits">5. Sum the digits in a number</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <h2 id="definitions">Definitions</h2>
     <table style="width: 100%; border-collapse: collapse;">
         <tr>
             <td style="width: 25%;">Algorithm</td>
@@ -144,7 +178,7 @@
             <td>Solves a problem iteratively, starting with the smallest subproblems and building up to the final solution using tabulation (storing results in a table).</td>
         </tr>
     </table>
-    <h2>Conceptual Insights</h2>
+    <h2 id="conceptual-insights">Conceptual Insights</h2>
     <ul>
         <li>Big O notation measures the rate of growth, not the actual execution time</li>
         <li>Big O (O) represents the upper bound, Big Theta (Θ) the tight bound, and Big Omega (Ω) the lower bound of an algorithm's growth rate. Big O is preferred because it helps evaluate worst-case performance, ensuring predictable upper limits as input size increases.</li>
@@ -152,7 +186,7 @@
         <li>When you see an algorithm with multiple recursive calls, you’re looking at exponential runtime. Eg. O(2<sup>n</sup>)</li>
         <li>Logarithms are important in algorithm analysis because each step halves the search space, resulting in O(log n) complexity, as in Binary Search and balanced binary trees.</li>
     </ul>
-    <h2>Polynomial</h2>
+    <h2 id="polynomial">Polynomial</h2>
     <p>A polynomial is an expression containing variables raised to non-negative integer powers, combined using addition or subtraction.</p>
     <p>Examples:</p>
     <table>
@@ -173,9 +207,9 @@
             <td>Polynomial (degree 100)</td>
         </tr>
     </table>
-    <h2>Prime numbers</h2>
+    <h2 id="prime-numbers">Prime numbers</h2>
     <p>A natural number greater than 1 that exactly has two factors, 1 and itself. Prime numbers are important in computer science algorithms, particularly in cryptography, hashing, modular arithmetic, factorization, and number-theoretic computations</p>
-    <h2>Big O complexity classes</h2>
+    <h2 id="big-o-complexity-classes">Big O complexity classes</h2>
     <table>
         <tr>
             <td>O(1)</td>
@@ -202,13 +236,13 @@
             <td>Exponential time</td>
         </tr>
     </table>
-    <h2>Why are logarithms useful in computer science?</h2>
+    <h2 id="logarithms">Why are logarithms useful in computer science?</h2>
     <p>Logarithms are particularly important in algorithm analysis. For example, Binary Search repeatedly divides the search space into half.</p>
     <p>If there are 1,024 elements:</p>
     <p>log<sub>2</sub> 1024 = 10</p>
     <p>It takes approximately 10 halvings to reduce the search space to one element.<br>This is why Binary Search has a time complexity of:</p>
     <p>O(log n)</p>
-    <h2>Amortized time</h2>
+    <h2 id="amortized-time">Amortized time</h2>
     <p>The average time per operation over a sequence of operations, even if individual operations have varying costs.</p>
     <p>Dynamic Array (e.g., C# List&lt;T&gt;):</p>
     <p>
@@ -218,7 +252,7 @@
         &emsp;&emsp;Average cost over many insertions: O(1) amortized time
     </p>
     <p>Example: Inserting 1,000 elements takes O(1) amortized time per insertion, even though some individual insertions take O(n).</p>
-    <h2>Why Constants are ignored in Big O</h2>
+    <h2 id="constants">Why Constants are ignored in Big O</h2>
     <p>Constants are ignored in Big O because Big O measures how an algorithm's execution time grows as input size increases, not its exact execution time.</p>
     <h3>Example 1</h3>
     <div style="font-family: monospace;">
@@ -248,7 +282,7 @@
     <p>Operations: approximately 2n→O(n)</p>
     <p>Constants are ignored because Big O measures growth rate, not exact operations. As n becomes sufficiently large, the growth rate matters more than the constant multiplier.</p>
     <p>In short: Big O focuses on scalability, not absolute speed.</p>
-    <h2>Exponential time vs logarithm bases</h2>
+    <h2 id="exponential-time">Exponential time vs logarithm bases</h2>
     <p>Logarithm bases can be ignored because they differ only by a constant factor, but exponents cannot because they change the order of growth (time complexity).</p>
     <p>For example:</p>
     <p>O(log<sub>2</sub> n)=O(log<sub>10</sub> n) because they differ only by a constant factor.</p>
@@ -256,14 +290,14 @@
     <p>Example: For (n=100):</p>
     <p>(n<sup>2</sup>=10,000)</p>
     <p>(n<sup>3</sup>=1,000,000)</p>
-    <h2>Drop non-dominant terms</h2>
+    <h2 id="non-dominant-terms">Drop non-dominant terms</h2>
     <p>Drop non-dominant terms means ignoring lower-growth terms in a Big O expression because the fastest-growing term dominates as n becomes large.</p>
     <p>Example:</p>
     <p>O(n<sup>2</sup>+5n+10)=O(n<sup>2</sup>)</p>
     <p>O(n<sup>2</sup>+n)=O(n<sup>2</sup>)</p>
     <p>O(n+log n)=O(n)</p>
     <p>O(5✕2<sup>n</sup>+1000n<sup>100</sup>)=O(2<sup>n</sup>)</p>
-    <h2>Multipart algorithms</h2>
+    <h2 id="multipart-algorithms">Multipart algorithms</h2>
     <p>Algorithms with multiple operations or loops.</p>
     <h3>Addition</h3>
     <p>Sequential operations. Add their complexities O(A+B).</p>
@@ -280,7 +314,7 @@
         <span style="padding-left: 2em;">for(int b : arrB)</span><br>
         <span style="padding-left: 4em;">print(a + ", " + b)</span>
     </div>
-    <h2>Recursive runtime</h2>
+    <h2 id="recursive-runtime">Recursive runtime</h2>
     <p>The time complexity of an algorithm that calls itself, determined by the number and cost of recursive calls.</p>
     <h3>Example: Binary Search</h3>
     <p>T(n)=T(n/2)+O(1)=O(log n)</p>
@@ -300,7 +334,7 @@
     <p>T(n)=2T(n-1)+O(1)</p>
     <p>The recursion tree doubles at every level, resulting in exponential growth.</p>
     <p><u>Space Complexity</u>: O(n) (maximum recursion depth).</p>
-    <h2>Memoization</h2>
+    <h2 id="memoization">Memoization</h2>
     <p>Memoization is an optimization technique in which an algorithm stores the results of previously computed function calls and reuses them instead of recalculating them.</p>
     <h3>Example: Fibonacci</h3>
     <p><u>Without memoization (recursive)</u>: O(2<sup>n</sup>)</p>
@@ -343,13 +377,13 @@
     <p>In one line: Memoization = Caching function results to avoid redundant calculations.<br>
         Remember: Memoization is a top-down Dynamic Programming technique.
     </p>
-    <h2>Dynamic Programming (DP)</h2>
+    <h2 id="dynamic-programming">Dynamic Programming (DP)</h2>
     <p>An algorithmic technique that solves complex problems by breaking them into smaller, overlapping subproblems and storing their results to avoid redundant calculations.</p>
-    <h2>Top-Down Dynamic Programming</h2>
+    <h2 id="top-down-dynamic-programming">Top-Down Dynamic Programming</h2>
     <p>Solves a problem recursively, breaking it into smaller subproblems and using memoization to store and reuse their results.</p>
-    <h2>Bottom-Up Dynamic Programming</h2>
+    <h2 id="bottom-up-dynamic-programming">Bottom-Up Dynamic Programming</h2>
     <p>Solves a problem iteratively, starting with the smallest subproblems and building up to the final solution using tabulation (storing results in a table).</p>
-    <h2>Top-Down vs Bottom-Up</h2>
+    <h2 id="top-down-bottom-up">Top-Down vs Bottom-Up</h2>
     <table style="margin-top: 12px;">
         <tr>
             <th style="text-align: left;">Top-Down</th>
@@ -373,7 +407,7 @@
         <span style="padding-left: 2em;">Memoization = Top-Down DP.</span><br>
         <span style="padding-left: 2em;">Tabulation = Bottom-Up DP.</span>
     </p>
-    <h2>Thinking Recursively</h2>
+    <h2 id="thinking-recursively">Thinking Recursively</h2>
     <p>The key to solving a problem recursively is to stop thinking about solving the entire problem and instead think about solving a smaller version of the same problem.</p>
     <p>Use this five-step approach.</p>
         <p>How to think recursively<br>
@@ -436,8 +470,8 @@
         Don't try to mentally execute every recursive call. Trust that the recursive call solves the smaller problem correctly. Focus on defining the relationship between the current problem and the smaller problem.
     </div>
     <p>This is called recursive thinking. Mastering this mental model is more important than memorising recursive code patterns.</p>
-    <h2>Problems</h2>
-    <h3>1. Check if a number is prime</h3>
+    <h2 id="problems">Problems</h2>
+    <h3 id="prime-checking">1. Check if a number is prime</h3>
     <div style="font-family: monospace;">
         bool isPrime(int n){<br>
         <span style="padding-left: 2em;">for(int x = 2; x*x &lt;= n; x++){</span><br>
@@ -448,7 +482,7 @@
         }
     </div>
     <p>Time Complexity: O(&radic;n)</p>
-    <h3>2. Compute n! (n factorial)</h3>
+    <h3 id="factorial">2. Compute n! (n factorial)</h3>
     <div style="font-family: monospace;">
         int factorial(int n){<br>
         <span style="padding-left: 2em;">if(n &lt; 0){</span><br>
@@ -462,7 +496,7 @@
     </div>
     <p>Each recursive call decreases n by 1 until it reaches 0.<br>
         Time Complexity: O(n)</p>
-    <h3>3. Compute the n<sup>th</sup> Fibonacci number</h3>
+    <h3 id="fibonacci">3. Compute the n<sup>th</sup> Fibonacci number</h3>
     <div style="font-family: monospace;">
         int fib(int n){<br>
         <span style="padding-left: 2em;">if(n &lt;= 0) return 0;</span><br>
@@ -471,7 +505,7 @@
         }
     </div>
     <p>Time Complexity: O(2<sup>n</sup>)</p>
-    <h3>4. Integer division</h3>
+    <h3 id="integer-division">4. Integer division</h3>
     <div style="font-family: monospace;">
         int div(int a, int b){<br>
         <span style="padding-left: 2em;">int count = 0;</span><br>
@@ -484,7 +518,7 @@
         }
     </div>
     <p>Time Complexity: O(a/b). The variable count will eventually equal a/b. The while loop iterates count times. Therefore, it iterates a/b times.</p>
-    <h3>5. Sum the digits in a number</h3>
+    <h3 id="sum-of-digits">5. Sum the digits in a number</h3>
     <div style="font-family: monospace;">
         int sumDigits(int n){<br>
         <span style="padding-left: 2em;">int sum = 0;</span><br>

@@ -484,5 +484,24 @@
         }
     </div>
     <p>Time Complexity: O(a/b). The variable count will eventually equal a/b. The while loop iterates count times. Therefore, it iterates a/b times.</p>
+    <h3>Sum the digits in a number</h3>
+    <div style="font-family: monospace;">
+        int sumDigits(int n){<br>
+        <span style="padding-left: 2em;">int sum = 0;</span><br>
+        <span style="padding-left: 2em;">while (n &gt; 0){</span><br>
+        <span style="padding-left: 4em;">sum += n % 10; //Extracts the last digit (remainder after division by 10).</span><br>
+        <span style="padding-left: 4em;">n /= 10; //Removes the last digit (integer division).</span><br>
+        <span style="padding-left: 2em;">}</span><br>
+        <span style="padding-left: 2em;">return sum;</span><br>
+        }
+    </div>
+    <ul>
+        <li>The runtime is proportional to the number of digits in the input number.</li>
+        <li>A number with d digits can have a value up to 10<sup>d</sup> - 1.</li>
+        <li>Therefore, n &lt; 10<sup>d</sup>.</li>
+        <li>Taking logarithms: log<sub>10</sub> n &lt; d.</li>
+        <li>Thus, the number of digits is proportional to log n.</li>
+    </ul>
+    <p>Time Complexity: O(log n)</p>
 </body>
 </html>

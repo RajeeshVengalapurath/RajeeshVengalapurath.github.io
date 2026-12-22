@@ -437,7 +437,7 @@
     </div>
     <p>This is called recursive thinking. Mastering this mental model is more important than memorising recursive code patterns.</p>
     <h2>Problems</h2>
-    <h3>Check if a number is prime</h3>
+    <h3>1. Check if a number is prime</h3>
     <div style="font-family: monospace;">
         bool isPrime(int n){<br>
         <span style="padding-left: 2em;">for(int x = 2; x*x &lt;= n; x++){</span><br>
@@ -448,7 +448,7 @@
         }
     </div>
     <p>Time Complexity: O(&radic;n)</p>
-    <h3>Compute n! (n factorial)</h3>
+    <h3>2. Compute n! (n factorial)</h3>
     <div style="font-family: monospace;">
         int factorial(int n){<br>
         <span style="padding-left: 2em;">if(n &lt; 0){</span><br>
@@ -462,7 +462,7 @@
     </div>
     <p>Each recursive call decreases n by 1 until it reaches 0.<br>
         Time Complexity: O(n)</p>
-    <h3>Compute the n<sup>th</sup> Fibonacci number</h3>
+    <h3>3. Compute the n<sup>th</sup> Fibonacci number</h3>
     <div style="font-family: monospace;">
         int fib(int n){<br>
         <span style="padding-left: 2em;">if(n &lt;= 0) return 0;</span><br>
@@ -471,7 +471,7 @@
         }
     </div>
     <p>Time Complexity: O(2<sup>n</sup>)</p>
-    <h3>Integer division</h3>
+    <h3>4. Integer division</h3>
     <div style="font-family: monospace;">
         int div(int a, int b){<br>
         <span style="padding-left: 2em;">int count = 0;</span><br>
@@ -484,7 +484,7 @@
         }
     </div>
     <p>Time Complexity: O(a/b). The variable count will eventually equal a/b. The while loop iterates count times. Therefore, it iterates a/b times.</p>
-    <h3>Sum the digits in a number</h3>
+    <h3>5. Sum the digits in a number</h3>
     <div style="font-family: monospace;">
         int sumDigits(int n){<br>
         <span style="padding-left: 2em;">int sum = 0;</span><br>

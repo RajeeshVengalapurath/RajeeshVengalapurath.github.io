@@ -471,5 +471,18 @@
         }
     </div>
     <p>Time Complexity: O(2<sup>n</sup>)</p>
+    <h3>Integer division</h3>
+    <div style="font-family: monospace;">
+        int div(int a, int b){<br>
+        <span style="padding-left: 2em;">int count = 0;</span><br>
+        <span style="padding-left: 2em;">int sum = b;</span><br>
+        <span style="padding-left: 2em;">while(sum &lt;= a) {</span><br>
+        <span style="padding-left: 4em;">sum += b;</span><br>
+        <span style="padding-left: 4em;">count++;</span><br>
+        <span style="padding-left: 2em;">}</span><br>
+        <span style="padding-left: 2em;">return count;</span><br>
+        }
+    </div>
+    <p>Time Complexity: O(a/b). The variable count will eventually equal a/b. The while loop iterates count times. Therefore, it iterates a/b times.</p>
 </body>
 </html>

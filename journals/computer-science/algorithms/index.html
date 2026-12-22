@@ -436,5 +436,17 @@
         Don't try to mentally execute every recursive call. Trust that the recursive call solves the smaller problem correctly. Focus on defining the relationship between the current problem and the smaller problem.
     </div>
     <p>This is called recursive thinking. Mastering this mental model is more important than memorising recursive code patterns.</p>
+    <h2>Problems</h2>
+    <h3>Check if a number is prime</h3>
+    <div style="font-family: monospace;">
+        bool isPrime(int n){<br>
+        <span style="padding-left: 2em;">for(int x = 2; x*x &lt;= n; x++){</span><br>
+        <span style="padding-left: 4em;">if(n % x == 0){</span><br>
+        <span style="padding-left: 6em;">return false;</span><br>
+        <span style="padding-left: 4em;">}</span><br>
+        <span style="padding-left: 2em;">}</span><br>
+        }
+    </div>
+    <p>Time Complexity:O(&radic;n)</p>
 </body>
 </html>

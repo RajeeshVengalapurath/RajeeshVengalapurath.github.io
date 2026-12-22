@@ -460,6 +460,16 @@
         <span style="padding-left: 2em;">}</span><br>
         }
     </div>
-    <p>Time Complexity: O(n)</p>
+    <p>Each recursive call decreases n by 1 until it reaches 0.<br>
+        Time Complexity: O(n)</p>
+    <h3>Compute the n<sup>th</sup> Fibonacci number</h3>
+    <div style="font-family: monospace;">
+        int fib(int n){<br>
+        <span style="padding-left: 2em;">if(n &lt;= 0) return 0;</span><br>
+        <span style="padding-left: 2em;">else if(n == 1) return 1;</span><br>
+        <span style="padding-left: 2em;">return fib(n-1) + fib(n-2);</span><br>
+        }
+    </div>
+    <p>Time Complexity: O(2<sup>n</sup>)</p>
 </body>
 </html>

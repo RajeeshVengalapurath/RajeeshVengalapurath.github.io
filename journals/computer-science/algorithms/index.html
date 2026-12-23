@@ -99,6 +99,7 @@
             <li><a href="#bottom-up-dynamic-programming">Bottom-Up Dynamic Programming</a></li>
             <li><a href="#top-down-bottom-up">Top-Down vs. Bottom-Up</a></li>
             <li><a href="#thinking-recursively">Thinking Recursively</a></li>
+            <li><a href="#power-of-2-table">Power of 2 Table</a></li>
             <li><a href="#problems">Problems</a>
                 <ul>
                     <li><a href="#prime-checking">1. Check if a number is prime</a></li>
@@ -470,6 +471,66 @@
         Don't try to mentally execute every recursive call. Trust that the recursive call solves the smaller problem correctly. Focus on defining the relationship between the current problem and the smaller problem.
     </div>
     <p>This is called recursive thinking. Mastering this mental model is more important than memorising recursive code patterns.</p>
+
+    <h2 id="power-of-2-table">Power of 2 Table</h2>
+    <p>Powers of 2 help understand scalability and memory limitations by illustrating how resource consumption grows as input size increases and how much data a system or data type can represent using binary representation.</p>
+    <table>
+        <tr>
+            <th style="text-align: left;">Power of 2</th>
+            <th style="text-align: left;">Exact Value (2ⁿ)</th>
+            <th style="text-align: left;">Approximate Magnitude</th>
+            <th style="text-align: left;">Equivalent Storage Capacity</th>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>128</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>256</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>1,024</td>
+            <td>1 thousand</td>
+            <td>1 KB</td>
+        </tr>
+        <tr>
+            <td>16</td>
+            <td>65,536</td>
+            <td></td>
+            <td>64 KB</td>
+        </tr>
+        <tr>
+            <td>20</td>
+            <td>1,048,576</td>
+            <td>1 million</td>
+            <td>1 MB</td>
+        </tr>
+        <tr>
+            <td>30</td>
+            <td>1,073,741,824</td>
+            <td>1 billion</td>
+            <td>1 GB</td>
+        </tr>
+        <tr>
+            <td>32</td>
+            <td>4,294,967,296</td>
+            <td></td>
+            <td>4 GB</td>
+        </tr>
+        <tr>
+            <td>40</td>
+            <td>1,099,511,627,776</td>
+            <td>1 trillion</td>
+            <td>1 TB</td>
+        </tr>
+    </table>
+
     <h2 id="problems">Problems</h2>
     <h3 id="prime-checking">1. Check if a number is prime</h3>
     <div style="font-family: monospace;">

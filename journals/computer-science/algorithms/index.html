@@ -101,6 +101,7 @@
             <li><a href="#thinking-recursively">Thinking Recursively</a></li>
             <li><a href="#power-of-2-table">Power of 2 Table</a></li>
             <li><a href="#popular-sorting-algorithms">Popular Sorting Algorithms</a></li>
+            <li><a href="#popular-searching-algorithms">Popular Searching Algorithms</a></li>
             <li><a href="#problems">Problems</a>
                 <ul>
                     <li><a href="#prime-checking">1. Check if a number is prime</a></li>
@@ -621,6 +622,95 @@
         <span style="padding-left: 2em;">* Quick Sort: O(n²) worst-case time and O(n) worst-case space. Bucket Sort: O(n²) worst-case time.</span>
     </p>
     <p>Note: The displayed Quick Sort and Bucket Sort time complexities represent average-case performance.</p>
+
+    <h2 id="popular-searching-algorithms">Popular Searching Algorithms</h2>
+    <table>
+        <tr>
+            <th style="text-align: left;">Algorithm</th>
+            <th style="text-align: left;">Time Complexity (Big O)</th>
+            <th style="text-align: left;">Space Complexity</th>
+            <th style="text-align: left;">Basis of Complexity</th>
+            <th style="text-align: left;">Suitable Situation</th>
+        </tr>
+        <tr>
+            <td>Linear Search</td>
+            <td>O(n)</td>
+            <td>O(1)</td>
+            <td>Checks elements one by one until the target is found or the array ends.</td>
+            <td>Unsorted arrays or small datasets.</td>
+        </tr>
+        <tr>
+            <td>Binary Search</td>
+            <td>O(log n)</td>
+            <td>O(1)*</td>
+            <td>Eliminates half of the remaining search space in every iteration.</td>
+            <td>Sorted arrays with efficient random access.</td>
+        </tr>
+        <tr>
+            <td>Hash Table Search</td>
+            <td>O(1)*</td>
+            <td>O(n)</td>
+            <td>Uses a hash function to calculate the location of a key, avoiding a sequential search.</td>
+            <td>Fast key-based lookups; dictionaries and sets.</td>
+        </tr>
+        <tr>
+            <td>Jump Search</td>
+            <td>O(√n)</td>
+            <td>O(1)</td>
+            <td>Jumps ahead in fixed-size blocks, then performs a linear search within the relevant block.</td>
+            <td>Sorted arrays when binary search is not suitable.</td>
+        </tr>
+        <tr>
+            <td>Interpolation Search</td>
+            <td>O(log log n)*</td>
+            <td>O(1)</td>
+            <td>Estimates the target's position based on its value, reducing the search range.</td>
+            <td>Sorted, uniformly distributed numeric data.</td>
+        </tr>
+        <tr>
+            <td>Exponential Search</td>
+            <td>O(log n)</td>
+            <td>O(1)</td>
+            <td>Doubles the search range until the target is bracketed, then applies binary search.</td>
+            <td>Sorted arrays, especially when the target is near the beginning or the size is unknown.</td>
+        </tr>
+    </table>
+    <p>
+        <strong>Notation and important notes</strong><br>
+        <span style="padding-left: 2em;">n = Number of elements.</span><br>
+        <span style="padding-left: 2em;">* Binary Search: O(log n) worst-case time.</span><br>
+        <span style="padding-left: 2em;">* Hash Table: O(1) average-case lookup; O(n) worst case due to collisions.</span><br>
+        <span style="padding-left: 2em;">* Interpolation Search: O(n) worst case; O(log log n) average under suitable uniform-distribution assumptions.</span><br>
+        <span style="padding-left: 2em;">* Binary Search on a sorted array uses O(1) auxiliary space iteratively, but O(log n) recursively.</span>
+    </p>
+    <p>Key takeaway</p>
+    <table>
+        <tr>
+            <th style="text-align: left;">Situation</th>
+            <th style="text-align: left;">Recommended Algorithm</th>
+        </tr>
+        <tr>
+            <td>Unsorted data</td>
+            <td>Linear Search</td>
+        </tr>
+        <tr>
+            <td>Sorted data</td>
+            <td>Binary Search</td>
+        </tr>
+        <tr>
+            <td>Frequent key-based lookups</td>
+            <td>Hash Table</td>
+        </tr>
+        <tr>
+            <td>Sorted, uniformly distributed numeric data</td>
+            <td>Interpolation Search</td>
+        </tr>
+        <tr>
+            <td>Sorted data with unknown size</td>
+            <td>Exponential Search</td>
+        </tr>
+    </table>
+    <p>Important: Binary Search requires sorted data, whereas Hash Table lookup does not.</p>
 
     <h2 id="problems">Problems</h2>
     <h3 id="prime-checking">1. Check if a number is prime</h3>

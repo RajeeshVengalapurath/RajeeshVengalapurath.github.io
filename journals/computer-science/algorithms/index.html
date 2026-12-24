@@ -539,6 +539,88 @@
         </tr>
     </table>
 
+    <h2>Popular Sorting Algorithms</h2>
+    <table>
+        <tr>
+            <th style="text-align: left;">Algorithm</th>
+            <th style="text-align: left;">Time Complexity (Big O)</th>
+            <th style="text-align: left;">Space Complexity</th>
+            <th style="text-align: left;">Basis of Complexity</th>
+            <th style="text-align: left;">Suitable Situation</th>
+        </tr>
+        <tr>
+            <td>Bubble Sort</td>
+            <td>O(n²)</td>
+            <td>O(1)</td>
+            <td>Repeatedly compares adjacent elements across multiple passes.</td>
+            <td>Educational purposes; very small or nearly sorted arrays.</td>
+        </tr>
+        <tr>
+            <td>Selection Sort</td>
+            <td>O(n²)</td>
+            <td>O(1)</td>
+            <td>Scans the remaining elements to find the minimum in every pass.</td>
+            <td>Small arrays when minimizing swaps is important.</td>
+        </tr>
+        <tr>
+            <td>Insertion Sort</td>
+            <td>O(n²)</td>
+            <td>O(1)</td>
+            <td>Each element may need to be compared with and shifted past multiple preceding elements.</td>
+            <td>Small or nearly sorted arrays.</td>
+        </tr>
+        <tr>
+            <td>Merge Sort</td>
+            <td>O(n log n)</td>
+            <td>O(n)</td>
+            <td>Divides the array into log n levels and merges n elements at each level.</td>
+            <td>Large datasets requiring stable sorting and predictable performance.</td>
+        </tr>
+        <tr>
+            <td>Quick Sort</td>
+            <td>O(n log n)*</td>
+            <td>O(log n)*</td>
+            <td>Partitions elements around a pivot, ideally producing balanced partitions.</td>
+            <td>General-purpose in-memory sorting; often fast in practice.</td>
+        </tr>
+        <tr>
+            <td>Heap Sort</td>
+            <td>O(n log n)</td>
+            <td>O(1)</td>
+            <td>Builds a heap and performs n extractions, each taking O(log n).</td>
+            <td>Large datasets requiring guaranteed performance and constant auxiliary space.</td>
+        </tr>
+        <tr>
+            <td>Counting Sort</td>
+            <td>O(n + k)</td>
+            <td>O(n + k)</td>
+            <td>Counts occurrences of values and processes the counting array.</td>
+            <td>Integer data with a small value range.</td>
+        </tr>
+        <tr>
+            <td>Radix Sort</td>
+            <td>O(d(n + k))</td>
+            <td>O(n + k)</td>
+            <td>Processes d digits, performing a stable sorting pass for each digit.</td>
+            <td>Integers or fixed-length strings.</td>
+        </tr>
+        <tr>
+            <td>Bucket Sort</td>
+            <td>O(n + k)*</td>
+            <td>O(n + k)</td>
+            <td>Distributes elements into buckets and sorts each bucket.</td>
+            <td>Data uniformly distributed over a known range.</td>
+        </tr>
+    </table>
+    <p>
+        <strong>Notation</strong><br>
+        <span style="padding-left: 2em;">n = Number of elements.</span><br>
+        <span style="padding-left: 2em;">k = Value range or number of buckets.</span><br>
+        <span style="padding-left: 2em;">d = Number of digits or processing passes.</span><br><br>
+        <span style="padding-left: 2em;">* Quick Sort: O(n²) worst-case time and O(n) worst-case space. Bucket Sort: O(n²) worst-case time.</span>
+    </p>
+    <p>Note: The displayed Quick Sort and Bucket Sort time complexities represent average-case performance.</p>
+
     <h2 id="problems">Problems</h2>
     <h3 id="prime-checking">1. Check if a number is prime</h3>
     <div style="font-family: monospace;">

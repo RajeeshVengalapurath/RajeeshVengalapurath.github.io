@@ -102,6 +102,7 @@
             <li><a href="#power-of-2-table">Power of 2 Table</a></li>
             <li><a href="#popular-sorting-algorithms">Popular Sorting Algorithms</a></li>
             <li><a href="#popular-searching-algorithms">Popular Searching Algorithms</a></li>
+            <li><a href="#hash-table">Hash Table</a></li>
             <li><a href="#problems">Problems</a>
                 <ul>
                     <li><a href="#prime-checking">1. Check if a number is prime</a></li>
@@ -188,6 +189,10 @@
             <td>Bottleneck</td>
             <td>The operation or section of an algorithm that limits its overall execution speed.</td>
         </tr>
+        <tr>
+            <td>Hash Table</td>
+            <td>A Hash Table stores key-value pairs and uses a hash function for fast lookups.</td>
+        </tr>
     </table>
     <h2 id="conceptual-insights">Conceptual Insights</h2>
     <ul>
@@ -196,6 +201,7 @@
         <li>Constants are ignored in Big O, because it measures how execution time grows with input size, not exact execution time.</li>
         <li>When you see an algorithm with multiple recursive calls, you’re looking at exponential runtime. Eg. O(2<sup>n</sup>)</li>
         <li>Logarithms are important in algorithm analysis because each step halves the search space, resulting in O(log n) complexity, as in Binary Search and balanced binary trees.</li>
+        <li>A hash table uses a hash function to map keys to array indexes, providing O(1) average-time insertion, deletion and lookup.</li>
     </ul>
     <h2 id="polynomial">Polynomial</h2>
     <p>A polynomial is an expression containing variables raised to non-negative integer powers, combined using addition or subtraction.</p>
@@ -711,6 +717,55 @@
         </tr>
     </table>
     <p>Important: Binary Search requires sorted data, whereas Hash Table lookup does not.</p>
+
+    <h2 id="hash-table">Hash Table</h2>
+    <p>A Hash Table is a data structure that stores data as key-value pairs and uses a hash function to calculate where each value should be stored, enabling very fast lookups.</p>
+    <h3>How it works</h3>
+    <p>A hash table uses three main components:</p>
+    <ol>
+        <li>Key: Identifies the data.</li>
+        <li>Hash Function: Converts the key into an array index.</li>
+        <li>Array (Buckets): Stores the values at the calculated indexes.</li>
+    </ol>
+    <h3>Time complexity</h3>
+    <table>
+        <tr>
+            <th><u>Operation</u></th>
+            <th><u>Average</u></th>
+            <th><u>Worst</u></th>
+        </tr>
+        <tr>
+            <td>Search</td>
+            <td>O(1)</td>
+            <td>O(n)</td>
+        </tr>
+        <tr>
+            <td>Insert</td>
+            <td>O(1)</td>
+            <td>O(n)</td>
+        </tr>
+        <tr>
+            <td>Delete</td>
+            <td>O(1)</td>
+            <td>O(n)</td>
+        </tr>
+    </table>
+    <h3>What is a hash collision?</h3>
+    <p>A collision occurs when two different keys produce the same array index.</p>
+    <p>Common collision-resolution techniques:</p>
+    <ul>
+        <li>Chaining: Store multiple entries in the same bucket, typically using a linked structure.</li>
+        <li>Open Addressing: Find another available slot in the array.</li>
+    </ul>
+    <h3>Why are hash tables important in programming?</h3>
+    <ul>
+        <li>Fast lookups in large datasets.</li>
+        <li>Avoiding repeated linear searches.</li>
+        <li>Optimizing algorithms using the time-space trade-off.</li>
+        <li>Implementing caches, dictionaries and sets.</li>
+        <li>Supporting memoization in dynamic programming.</li>
+    </ul>
+    <p>💡 In C#, Dictionary<TKey, TValue> is implemented using a hash-table-based approach.</p>
 
     <h2 id="problems">Problems</h2>
     <h3 id="prime-checking">1. Check if a number is prime</h3>

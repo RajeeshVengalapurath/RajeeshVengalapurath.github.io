@@ -245,9 +245,11 @@
                 <p>Dynamic Array (e.g., C# List&lt;T&gt;):</p>
                 <p>
                     When an array becomes full, it doubles its capacity.<br>
-                    &emsp;&emsp;Most insertions: O(1)<br>
-                    &emsp;&emsp;Occasional resizing: O(n) (copying all elements)<br>
-                    &emsp;&emsp;Average cost over many insertions: O(1) amortized time
+                    <ul>
+                      <li>Most insertions: O(1)</li>  
+                      <li>Occasional resizing: O(n) (copying all elements)</li>  
+                      <li>Average cost over many insertions: O(1) amortized time</li>  
+                    </ul>
                 </p>
                 <p>Example: Inserting 1,000 elements takes O(1) amortized time per insertion, even though some individual insertions take O(n).</p>
                 
@@ -440,11 +442,13 @@
                 <p>The key to solving a problem recursively is to stop thinking about solving the entire problem and instead think about solving a smaller version of the same problem.</p>
                 <p>Use this five-step approach.</p>
                     <p>How to think recursively<br>
-                    <span style="padding-left: 2em;">1. Identify the problem: What exactly do you need to solve?</span><br>
-                    <span style="padding-left: 2em;">2. Find the base case: What is the simplest input for which you already know the answer?</span><br>
-                    <span style="padding-left: 2em;">3. Break it down: How can you express the problem in terms of a smaller instance of itself?</span><br>
-                    <span style="padding-left: 2em;">4. Make the recursive call: Assume the smaller instance can be solved correctly.</span><br>
-                    <span style="padding-left: 2em;">5. Combine the results: How can you use the smaller result to solve the original problem?</span>
+                        <ol>
+                            <li>Identify the problem: What exactly do you need to solve?</li>
+                            <li>Find the base case: What is the simplest input for which you already know the answer?</li>
+                            <li>Break it down: How can you express the problem in terms of a smaller instance of itself?</li>
+                            <li>Make the recursive call: Assume the smaller instance can be solved correctly.</li>
+                            <li>Combine the results: How can you use the smaller result to solve the original problem?</li>
+                        </ol>
                 </p>
                 <p>Example: Calculate the factorial of n</p>
                 <p>n!=n✕(n-1)!</p>
@@ -488,12 +492,12 @@
                     </tr>
                 </table>
                 <p>The most important mental model</p>
-                <p>
-                    When designing a recursive solution, ask yourself three questions:<br>
-                    <span style="padding-left: 2em;">1. What is the smallest problem I can solve directly?</span><br>
-                    <span style="padding-left: 2em;">2. How can I reduce the current problem to a smaller version of itself?</span><br>
-                    <span style="padding-left: 2em;">3. Assuming the smaller problem is already solved, how do I construct my answer?</span>
-                </p>
+                <p>When designing a recursive solution, ask yourself three questions:</p>
+                <ol>
+                    <li>What is the smallest problem I can solve directly?</li>
+                    <li>How can I reduce the current problem to a smaller version of itself?</li>
+                    <li>Assuming the smaller problem is already solved, how do I construct my answer?</li>
+                </ol>
                 <div style="border: 1px solid #ccc; border-radius: 8px; padding: 12px; margin: 12px 0;">
                     <strong>Remember this principle:</strong><br><br>
                     Don't try to mentally execute every recursive call. Trust that the recursive call solves the smaller problem correctly. Focus on defining the relationship between the current problem and the smaller problem.

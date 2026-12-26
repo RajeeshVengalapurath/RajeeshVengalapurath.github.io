@@ -57,782 +57,752 @@
             color: #666;
             margin: 14px 0 0;
         }
-</style>
+
+    </style>
 </head>
 <body>
-    <h1>Algorithms &amp; Problem Solving</h1>
-    <div class="author-info">
-        <div class="author-header">
-            <div class="author-avatar">
-                <span>R</span>
+    <main>
+        <header>
+            <h1>Algorithms &amp; Problem Solving</h1>
+            <div class="author-info">
+                <div class="author-header">
+                    <div class="author-avatar">
+                        <span>R</span>
+                    </div>
+                    <div class="author-details">
+                        <strong>Rajeesh Vengalapurath</strong>
+                        <span>Software Developer</span>
+                    </div>
+                </div>
+
+                <p>
+                    Independent study and exploration of algorithms,
+                    computational thinking and problem-solving techniques.
+                </p>
             </div>
-            <div class="author-details">
-                <strong>Rajeesh Vengalapurath</strong>
-                <span>Software Developer</span>
+        </header>
+        <nav>
+            <h2>Contents</h2>
+            <ul>
+                <li><a href="#definitions">Definitions</a></li>
+                <li><a href="#conceptual-insights">Conceptual Insights</a></li>
+                <li><a href="#polynomial">Polynomial</a></li>
+                <li><a href="#prime-numbers">Prime Numbers</a></li>
+                <li><a href="#big-o-complexity-classes">Big O Complexity Classes</a></li>
+                <li><a href="#logarithms">Why are logarithms useful in computer science?</a></li>
+                <li><a href="#amortized-time">Amortized Time</a></li>
+                <li><a href="#constants">Why Constants are Ignored in Big O</a></li>
+                <li><a href="#exponential-time">Exponential Time vs. Logarithm Bases</a></li>
+                <li><a href="#non-dominant-terms">Drop Non-Dominant Terms</a></li>
+                <li><a href="#multipart-algorithms">Multipart Algorithms</a></li>
+                <li><a href="#recursive-runtime">Recursive Runtime</a></li>
+                <li><a href="#memoization">Memoization</a></li>
+                <li><a href="#dynamic-programming">Dynamic Programming</a></li>
+                <li><a href="#top-down-dynamic-programming">Top-Down Dynamic Programming</a></li>
+                <li><a href="#bottom-up-dynamic-programming">Bottom-Up Dynamic Programming</a></li>
+                <li><a href="#top-down-bottom-up">Top-Down vs. Bottom-Up</a></li>
+                <li><a href="#thinking-recursively">Thinking Recursively</a></li>
+                <li><a href="#power-of-2-table">Power of 2 Table</a></li>
+                <li><a href="#popular-sorting-algorithms">Popular Sorting Algorithms</a></li>
+                <li><a href="#popular-searching-algorithms">Popular Searching Algorithms</a></li>
+                <li><a href="#hash-table">Hash Table</a></li>
+                <li><a href="#problems">Problems</a>
+                    <ul>
+                        <li><a href="#prime-checking">1. Check if a number is prime</a></li>
+                        <li><a href="#factorial">2. Compute n! (n factorial)</a></li>
+                        <li><a href="#fibonacci">3. Compute the n<sup>th</sup> Fibonacci number</a></li>
+                        <li><a href="#integer-division">4. Integer Division</a></li>
+                        <li><a href="#sum-of-digits">5. Sum the digits in a number</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <article>
+            <section id="definitions">
+                <h2>Definitions</h2>
+                <dl style="width: 100%; border-collapse: collapse;">
+                    <dt style="width: 25%;">Algorithm</dt>
+                    <dd style="width: 75%;">A set of step-by-step instructions to solve a specific problem.</dd>
+                    <dt>Data Structure</dt>
+                    <dd>A way of organizing and storing data for efficient access and modification.</dd>
+                    <dt>Time Complexity</dt>
+                    <dd>The amount of time an algorithm takes to run as input size grows.</dd>
+                    <dt>Space Complexity</dt>
+                    <dd>The amount of memory an algorithm requires as input size grows.</dd>
+                    <dt>Big O Notation</dt>
+                    <dd>A mathematical notation describing an algorithm's time or space complexity as input size grows.</dd>
+                    <dt>Polynomial</dt>
+                    <dd>A polynomial is an expression containing variables raised to non-negative integer powers, combined using addition or subtraction.</dd>
+                    <dt>Recursion</dt>
+                    <dd>A programming technique where a function calls itself.</dd>
+                    <dt>Divide and Conquer</dt>
+                    <dd>An algorithmic technique that breaks a problem into smaller subproblems, solves them, and combines their results.</dd>
+                    <dt>Brute Force</dt>
+                    <dd>An approach that solves a problem by trying all possible solutions.</dd>
+                    <dt>Prime Numbers</dt>
+                    <dd>A natural number greater than 1 that exactly has two factors, 1 and itself.</dd>
+                    <dt>Logarithm</dt>
+                    <dd>The exponent to which a base must be raised to produce a given number.</dd>
+                    <dt>Amortized Time</dt>
+                    <dd>The average time per operation over a sequence of operations, even if individual operations have varying costs.</dd>
+                    <dt>Memoization</dt>
+                    <dd>An optimization technique that stores and reuses previously computed results to avoid redundant calculations.</dd>
+                    <dt>Dynamic Programming (DP)</dt>
+                    <dd>An algorithmic technique that solves complex problems by breaking them into smaller, overlapping subproblems and storing their results to avoid redundant calculations.</dd>
+                    <dt>Top-Down Dynamic Programming</dt>
+                    <dd>Solves a problem recursively, breaking it into smaller subproblems and using memoization to store and reuse their results.</dd>
+                    <dt>Bottom-Up Dynamic Programming</dt>
+                    <dd>Solves a problem iteratively, starting with the smallest subproblems and building up to the final solution using tabulation (storing results in a table).</dd>
+                    <dt>Time-space trade-off</dt>
+                    <dd>A programming technique in which you use additional memory (space) to reduce execution time, or reduce memory usage at the expense of execution time.</dd>
+                    <dt>Bottleneck</dt>
+                    <dd>The operation or section of an algorithm that limits its overall execution speed.</dd>
+                    <dt>Hash Table</dt>
+                    <dd>A Hash Table stores key-value pairs and uses a hash function for fast lookups.</dd>
+                </dl>
+            </section>
+            
+            <h2 id="conceptual-insights">Conceptual Insights</h2>
+            <ul>
+                <li>Big O notation measures the rate of growth, not the actual execution time</li>
+                <li>Big O (O) represents the upper bound, Big Theta (Θ) the tight bound, and Big Omega (Ω) the lower bound of an algorithm's growth rate. Big O is preferred because it helps evaluate worst-case performance, ensuring predictable upper limits as input size increases.</li>
+                <li>Constants are ignored in Big O, because it measures how execution time grows with input size, not exact execution time.</li>
+                <li>When you see an algorithm with multiple recursive calls, you’re looking at exponential runtime. Eg. O(2<sup>n</sup>)</li>
+                <li>Logarithms are important in algorithm analysis because each step halves the search space, resulting in O(log n) complexity, as in Binary Search and balanced binary trees.</li>
+                <li>A hash table uses a hash function to map keys to array indexes, providing O(1) average-time insertion, deletion and lookup.</li>
+            </ul>
+            <h2 id="polynomial">Polynomial</h2>
+            <p>A polynomial is an expression containing variables raised to non-negative integer powers, combined using addition or subtraction.</p>
+            <p>Examples:</p>
+            <table>
+                <tr>
+                    <td>(3n + 5)</td>
+                    <td>Linear (degree 1)</td>
+                </tr>
+                <tr>
+                    <td>(4n<sup>2</sup> + 2n + 1)</td>
+                    <td>Quadratic (degree 2)</td>
+                </tr>
+                <tr>
+                    <td>(7n<sup>3</sup> + 5n<sup>2</sup> + 2)</td>
+                    <td>Cubic (degree 3)</td>
+                </tr>
+                <tr>
+                    <td>(1000n<sup>100</sup>)</td>
+                    <td>Polynomial (degree 100)</td>
+                </tr>
+            </table>
+            <h2 id="prime-numbers">Prime numbers</h2>
+            <p>A natural number greater than 1 that exactly has two factors, 1 and itself. Prime numbers are important in computer science algorithms, particularly in cryptography, hashing, modular arithmetic, factorization, and number-theoretic computations</p>
+            <h2 id="big-o-complexity-classes">Big O complexity classes</h2>
+            <table>
+                <tr>
+                    <td>O(1)</td>
+                    <td>Constant time</td>
+                </tr>
+                <tr>
+                    <td>O(log n)</td>
+                    <td>Logarithmic time</td>
+                </tr>
+                <tr>
+                    <td>O(n)</td>
+                    <td>Linear time</td>
+                </tr>
+                <tr>
+                    <td>O(n<sup>2</sup>)</td>
+                    <td>Quadratic time</td>
+                </tr>
+                <tr>
+                    <td>O(n<sup>3</sup>)</td>
+                    <td>Cubic time</td>
+                </tr>
+                <tr>
+                    <td>O(2<sup>n</sup>)</td>
+                    <td>Exponential time</td>
+                </tr>
+            </table>
+            <h2 id="logarithms">Why are logarithms useful in computer science?</h2>
+            <p>Logarithms are particularly important in algorithm analysis. For example, Binary Search repeatedly divides the search space into half.</p>
+            <p>If there are 1,024 elements:</p>
+            <p>log<sub>2</sub> 1024 = 10</p>
+            <p>It takes approximately 10 halvings to reduce the search space to one element.<br>This is why Binary Search has a time complexity of:</p>
+            <p>O(log n)</p>
+            <h2 id="amortized-time">Amortized time</h2>
+            <p>The average time per operation over a sequence of operations, even if individual operations have varying costs.</p>
+            <p>Dynamic Array (e.g., C# List&lt;T&gt;):</p>
+            <p>
+                When an array becomes full, it doubles its capacity.<br>
+                &emsp;&emsp;Most insertions: O(1)<br>
+                &emsp;&emsp;Occasional resizing: O(n) (copying all elements)<br>
+                &emsp;&emsp;Average cost over many insertions: O(1) amortized time
+            </p>
+            <p>Example: Inserting 1,000 elements takes O(1) amortized time per insertion, even though some individual insertions take O(n).</p>
+            <h2 id="constants">Why Constants are ignored in Big O</h2>
+            <p>Constants are ignored in Big O because Big O measures how an algorithm's execution time grows as input size increases, not its exact execution time.</p>
+            <h3>Example 1</h3>
+            <div style="font-family: monospace;">
+                for (int i = 0; i &lt; n; i++)<br>
+                <span style="padding-left: 2em;">Console.WriteLine(i);</span>
             </div>
-        </div>
+            <p>Operations: approximately n → O(n)</p>
+            <h3>Example 2</h3>
+            <div style="font-family: monospace;">
+                for (int i = 0; i &lt; n; i++)<br>
+                {<br>
+                <span style="padding-left: 2em;">Console.WriteLine(i);</span><br>
+                <span style="padding-left: 2em;">Console.WriteLine(i);</span><br>
+                <span style="padding-left: 2em;">Console.WriteLine(i);</span><br>
+                <span style="padding-left: 2em;">Console.WriteLine(i);</span><br>
+                <span style="padding-left: 2em;">Console.WriteLine(i);</span><br>
+                }
+            </div>
+            <p>Operations: approximately 5n→O(n)</p>
+            <h3>Example 3</h3>
+            <div style="font-family: monospace;">
+                for (int i = 0; i &lt; n; i++)<br>
+                <span style="padding-left: 2em;">Console.WriteLine(i);</span><br><br>
+                for (int i = 0; i &lt; n; i++)<br>
+                <span style="padding-left: 2em;">Console.WriteLine(i);</span>
+            </div>
+            <p>Operations: approximately 2n→O(n)</p>
+            <p>Constants are ignored because Big O measures growth rate, not exact operations. As n becomes sufficiently large, the growth rate matters more than the constant multiplier.</p>
+            <p>In short: Big O focuses on scalability, not absolute speed.</p>
+            <h2 id="exponential-time">Exponential time vs logarithm bases</h2>
+            <p>Logarithm bases can be ignored because they differ only by a constant factor, but exponents cannot because they change the order of growth (time complexity).</p>
+            <p>For example:</p>
+            <p>O(log<sub>2</sub> n)=O(log<sub>10</sub> n) because they differ only by a constant factor.</p>
+            <p>O(n<sup>2</sup>)&ne;O(n<sup>3</sup>) because their growth rates are fundamentally different.</p>
+            <p>Example: For (n=100):</p>
+            <p>(n<sup>2</sup>=10,000)</p>
+            <p>(n<sup>3</sup>=1,000,000)</p>
+            <h2 id="non-dominant-terms">Drop non-dominant terms</h2>
+            <p>Drop non-dominant terms means ignoring lower-growth terms in a Big O expression because the fastest-growing term dominates as n becomes large.</p>
+            <p>Example:</p>
+            <p>O(n<sup>2</sup>+5n+10)=O(n<sup>2</sup>)</p>
+            <p>O(n<sup>2</sup>+n)=O(n<sup>2</sup>)</p>
+            <p>O(n+log n)=O(n)</p>
+            <p>O(5✕2<sup>n</sup>+1000n<sup>100</sup>)=O(2<sup>n</sup>)</p>
+            <h2 id="multipart-algorithms">Multipart algorithms</h2>
+            <p>Algorithms with multiple operations or loops.</p>
+            <h3>Addition</h3>
+            <p>Sequential operations. Add their complexities O(A+B).</p>
+            <div style="font-family: monospace;">
+                for(int a : arrA)<br>
+                <span style="padding-left: 2em;">print(a)</span><br><br>
+                for(int b : arrB)<br>
+                <span style="padding-left: 2em;">print(b)</span>
+            </div>
+            <h3>Multiplication</h3>
+            <p>Nested operations. Multiply their complexities O(A✕B).</p>
+            <div style="font-family: monospace;">
+                for(int a : arrA)<br>
+                <span style="padding-left: 2em;">for(int b : arrB)</span><br>
+                <span style="padding-left: 4em;">print(a + ", " + b)</span>
+            </div>
+            <h2 id="recursive-runtime">Recursive runtime</h2>
+            <p>The time complexity of an algorithm that calls itself, determined by the number and cost of recursive calls.</p>
+            <h3>Example: Binary Search</h3>
+            <p>T(n)=T(n/2)+O(1)=O(log n)</p>
+            <p>Each recursive call halves the input size.</p>
+            <h3>Example 2</h3>
+            <div style="font-family: monospace;">
+                int f(int n) {<br>
+                <span style="padding-left: 2em;">if(n &lt;= 1){</span><br>
+                <span style="padding-left: 4em;">return 1;</span><br>
+                <span style="padding-left: 2em;">}</span><br>
+                <span style="padding-left: 2em;">return f(n-1) + f(n-1);</span><br>
+                }
+            </div>
+            <p><u>Time Complexity</u>: O(2<sup>n</sup>)</p>
+            <p>Each call makes two recursive calls, each with input n-1.</p>
+            <p>Recurrence:</p>
+            <p>T(n)=2T(n-1)+O(1)</p>
+            <p>The recursion tree doubles at every level, resulting in exponential growth.</p>
+            <p><u>Space Complexity</u>: O(n) (maximum recursion depth).</p>
+            <h2 id="memoization">Memoization</h2>
+            <p>Memoization is an optimization technique in which an algorithm stores the results of previously computed function calls and reuses them instead of recalculating them.</p>
+            <h3>Example: Fibonacci</h3>
+            <p><u>Without memoization (recursive)</u>: O(2<sup>n</sup>)</p>
+            <div style="font-family: monospace;">
+                int Fib(int n)<br>
+                {<br>
+                <span style="padding-left: 2em;">if (n &lt;= 1) return n;</span><br>
+                <span style="padding-left: 2em;">return Fib(n - 1) + Fib(n - 2);</span><br>
+                }
+            </div>
+            <p><u>With memoization (top-down DP)</u>: O(n)</p>
+            <div style="font-family: monospace;">
+                Dictionary&lt;int, int&gt; memo = new();<br><br>
+                int Fib(int n)<br>
+                {<br>
+                <span style="padding-left: 2em;">if (n &lt;= 1) return n;</span><br>
+                <span style="padding-left: 2em;">if (memo.ContainsKey(n))</span><br>
+                <span style="padding-left: 4em;">return memo[n];</span><br>
+                <span style="padding-left: 2em;">return memo[n] = Fib(n - 1) + Fib(n - 2);</span><br>
+                }
+            </div>
+            <table style="margin-top: 12px;">
+                <tr>
+                    <th style="text-align: left;">Without memoization</th>
+                    <th style="text-align: left;">With memoization</th>
+                </tr>
+                <tr>
+                    <td>Recalculates results</td>
+                    <td>Reuses stored results</td>
+                </tr>
+                <tr>
+                    <td>Exponential time: O(2<sup>n</sup>)</td>
+                    <td>Linear time: O(n)</td>
+                </tr>
+                <tr>
+                    <td>No result caching</td>
+                    <td>Uses a cache</td>
+                </tr>
+            </table>
+            <p>In one line: Memoization = Caching function results to avoid redundant calculations.<br>
+                Remember: Memoization is a top-down Dynamic Programming technique.
+            </p>
+            <h2 id="dynamic-programming">Dynamic Programming (DP)</h2>
+            <p>An algorithmic technique that solves complex problems by breaking them into smaller, overlapping subproblems and storing their results to avoid redundant calculations.</p>
+            <h2 id="top-down-dynamic-programming">Top-Down Dynamic Programming</h2>
+            <p>Solves a problem recursively, breaking it into smaller subproblems and using memoization to store and reuse their results.</p>
+            <h2 id="bottom-up-dynamic-programming">Bottom-Up Dynamic Programming</h2>
+            <p>Solves a problem iteratively, starting with the smallest subproblems and building up to the final solution using tabulation (storing results in a table).</p>
+            <h2 id="top-down-bottom-up">Top-Down vs Bottom-Up</h2>
+            <table style="margin-top: 12px;">
+                <tr>
+                    <th style="text-align: left;">Top-Down</th>
+                    <th style="text-align: left;">Bottom-Up</th>
+                </tr>
+                <tr>
+                    <td>Recursion + Memoization</td>
+                    <td>Iteration + Tabulation</td>
+                </tr>
+                <tr>
+                    <td>Starts with the main problem</td>
+                    <td>Starts with the smallest subproblems</td>
+                </tr>
+                <tr>
+                    <td>Solves subproblems as needed</td>
+                    <td>Builds solutions progressively</td>
+                </tr>
+            </table>
+            <p>
+                Remember:<br>
+                <span style="padding-left: 2em;">Memoization = Top-Down DP.</span><br>
+                <span style="padding-left: 2em;">Tabulation = Bottom-Up DP.</span>
+            </p>
+            <h2 id="thinking-recursively">Thinking Recursively</h2>
+            <p>The key to solving a problem recursively is to stop thinking about solving the entire problem and instead think about solving a smaller version of the same problem.</p>
+            <p>Use this five-step approach.</p>
+                <p>How to think recursively<br>
+                <span style="padding-left: 2em;">1. Identify the problem: What exactly do you need to solve?</span><br>
+                <span style="padding-left: 2em;">2. Find the base case: What is the simplest input for which you already know the answer?</span><br>
+                <span style="padding-left: 2em;">3. Break it down: How can you express the problem in terms of a smaller instance of itself?</span><br>
+                <span style="padding-left: 2em;">4. Make the recursive call: Assume the smaller instance can be solved correctly.</span><br>
+                <span style="padding-left: 2em;">5. Combine the results: How can you use the smaller result to solve the original problem?</span>
+            </p>
+            <p>Example: Calculate the factorial of n</p>
+            <p>n!=n✕(n-1)!</p>
+            <div style="font-family: monospace;">
+                int Factorial(int n)<br>
+                {<br>
+                <span style="padding-left: 2em;">if (n &lt;= 1) return 1; &nbsp;&nbsp;// Base case</span><br>
+                <span style="padding-left: 2em;">return n * Factorial(n - 1); // Recursive case</span><br>
+                }
+            </div>
+            <table style="margin-top: 12px;">
+                <tr>
+                    <th style="text-align: left;">Step</th>
+                    <th style="text-align: left;">Question</th>
+                    <th style="text-align: left;">Answer</th>
+                </tr>
+                <tr>
+                    <td>Problem</td>
+                    <td>What do I need?</td>
+                    <td>Calculate n!</td>
+                </tr>
+                <tr>
+                    <td>Base case</td>
+                    <td>When can I stop?</td>
+                    <td>n = 1</td>
+                </tr>
+                <tr>
+                    <td>Smaller problem</td>
+                    <td>Can I reduce it?</td>
+                    <td>Calculate (n-1)!</td>
+                </tr>
+                <tr>
+                    <td>Recursive call</td>
+                    <td>How?</td>
+                    <td>Factorial(n-1)</td>
+                </tr>
+                <tr>
+                    <td>Combine</td>
+                    <td>How do I get the answer?</td>
+                    <td>Multiply by n</td>
+                </tr>
+            </table>
+            <p>The most important mental model</p>
+            <p>
+                When designing a recursive solution, ask yourself three questions:<br>
+                <span style="padding-left: 2em;">1. What is the smallest problem I can solve directly?</span><br>
+                <span style="padding-left: 2em;">2. How can I reduce the current problem to a smaller version of itself?</span><br>
+                <span style="padding-left: 2em;">3. Assuming the smaller problem is already solved, how do I construct my answer?</span>
+            </p>
+            <div style="border: 1px solid #ccc; border-radius: 8px; padding: 12px; margin: 12px 0;">
+                <strong>Remember this principle:</strong><br><br>
+                Don't try to mentally execute every recursive call. Trust that the recursive call solves the smaller problem correctly. Focus on defining the relationship between the current problem and the smaller problem.
+            </div>
+            <p>This is called recursive thinking. Mastering this mental model is more important than memorising recursive code patterns.</p>
 
-        <p>
-            Independent study and exploration of algorithms,
-            computational thinking and problem-solving techniques.
-        </p>
-    </div>
+            <h2 id="power-of-2-table">Power of 2 Table</h2>
+            <p>Powers of 2 help understand scalability and memory limitations by illustrating how resource consumption grows as input size increases and how much data a system or data type can represent using binary representation.</p>
+            <table>
+                <tr>
+                    <th style="text-align: left;">Power of 2</th>
+                    <th style="text-align: left;">Exact Value (2ⁿ)</th>
+                    <th style="text-align: left;">Approximate Magnitude</th>
+                    <th style="text-align: left;">Equivalent Storage Capacity</th>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>128</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>256</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>1,024</td>
+                    <td>1 thousand</td>
+                    <td>1 KB</td>
+                </tr>
+                <tr>
+                    <td>16</td>
+                    <td>65,536</td>
+                    <td></td>
+                    <td>64 KB</td>
+                </tr>
+                <tr>
+                    <td>20</td>
+                    <td>1,048,576</td>
+                    <td>1 million</td>
+                    <td>1 MB</td>
+                </tr>
+                <tr>
+                    <td>30</td>
+                    <td>1,073,741,824</td>
+                    <td>1 billion</td>
+                    <td>1 GB</td>
+                </tr>
+                <tr>
+                    <td>32</td>
+                    <td>4,294,967,296</td>
+                    <td></td>
+                    <td>4 GB</td>
+                </tr>
+                <tr>
+                    <td>40</td>
+                    <td>1,099,511,627,776</td>
+                    <td>1 trillion</td>
+                    <td>1 TB</td>
+                </tr>
+            </table>
 
-    <nav>
-        <h2>Contents</h2>
-        <ul>
-            <li><a href="#definitions">Definitions</a></li>
-            <li><a href="#conceptual-insights">Conceptual Insights</a></li>
-            <li><a href="#polynomial">Polynomial</a></li>
-            <li><a href="#prime-numbers">Prime Numbers</a></li>
-            <li><a href="#big-o-complexity-classes">Big O Complexity Classes</a></li>
-            <li><a href="#logarithms">Why are logarithms useful in computer science?</a></li>
-            <li><a href="#amortized-time">Amortized Time</a></li>
-            <li><a href="#constants">Why Constants are Ignored in Big O</a></li>
-            <li><a href="#exponential-time">Exponential Time vs. Logarithm Bases</a></li>
-            <li><a href="#non-dominant-terms">Drop Non-Dominant Terms</a></li>
-            <li><a href="#multipart-algorithms">Multipart Algorithms</a></li>
-            <li><a href="#recursive-runtime">Recursive Runtime</a></li>
-            <li><a href="#memoization">Memoization</a></li>
-            <li><a href="#dynamic-programming">Dynamic Programming</a></li>
-            <li><a href="#top-down-dynamic-programming">Top-Down Dynamic Programming</a></li>
-            <li><a href="#bottom-up-dynamic-programming">Bottom-Up Dynamic Programming</a></li>
-            <li><a href="#top-down-bottom-up">Top-Down vs. Bottom-Up</a></li>
-            <li><a href="#thinking-recursively">Thinking Recursively</a></li>
-            <li><a href="#power-of-2-table">Power of 2 Table</a></li>
-            <li><a href="#popular-sorting-algorithms">Popular Sorting Algorithms</a></li>
-            <li><a href="#popular-searching-algorithms">Popular Searching Algorithms</a></li>
-            <li><a href="#hash-table">Hash Table</a></li>
-            <li><a href="#problems">Problems</a>
-                <ul>
-                    <li><a href="#prime-checking">1. Check if a number is prime</a></li>
-                    <li><a href="#factorial">2. Compute n! (n factorial)</a></li>
-                    <li><a href="#fibonacci">3. Compute the n<sup>th</sup> Fibonacci number</a></li>
-                    <li><a href="#integer-division">4. Integer Division</a></li>
-                    <li><a href="#sum-of-digits">5. Sum the digits in a number</a></li>
-                </ul>
-            </li>
-        </ul>
-    </nav>
+            <h2 id="popular-sorting-algorithms">Popular Sorting Algorithms</h2>
+            <table>
+                <tr>
+                    <th style="text-align: left;">Algorithm</th>
+                    <th style="text-align: left;">Time Complexity (Big O)</th>
+                    <th style="text-align: left;">Space Complexity</th>
+                    <th style="text-align: left;">Basis of Complexity</th>
+                    <th style="text-align: left;">Suitable Situation</th>
+                </tr>
+                <tr>
+                    <td>Bubble Sort</td>
+                    <td>O(n²)</td>
+                    <td>O(1)</td>
+                    <td>Repeatedly compares adjacent elements across multiple passes.</td>
+                    <td>Educational purposes; very small or nearly sorted arrays.</td>
+                </tr>
+                <tr>
+                    <td>Selection Sort</td>
+                    <td>O(n²)</td>
+                    <td>O(1)</td>
+                    <td>Scans the remaining elements to find the minimum in every pass.</td>
+                    <td>Small arrays when minimizing swaps is important.</td>
+                </tr>
+                <tr>
+                    <td>Insertion Sort</td>
+                    <td>O(n²)</td>
+                    <td>O(1)</td>
+                    <td>Each element may need to be compared with and shifted past multiple preceding elements.</td>
+                    <td>Small or nearly sorted arrays.</td>
+                </tr>
+                <tr>
+                    <td>Merge Sort</td>
+                    <td>O(n log n)</td>
+                    <td>O(n)</td>
+                    <td>Divides the array into log n levels and merges n elements at each level.</td>
+                    <td>Large datasets requiring stable sorting and predictable performance.</td>
+                </tr>
+                <tr>
+                    <td>Quick Sort</td>
+                    <td>O(n log n)*</td>
+                    <td>O(log n)*</td>
+                    <td>Partitions elements around a pivot, ideally producing balanced partitions.</td>
+                    <td>General-purpose in-memory sorting; often fast in practice.</td>
+                </tr>
+                <tr>
+                    <td>Heap Sort</td>
+                    <td>O(n log n)</td>
+                    <td>O(1)</td>
+                    <td>Builds a heap and performs n extractions, each taking O(log n).</td>
+                    <td>Large datasets requiring guaranteed performance and constant auxiliary space.</td>
+                </tr>
+                <tr>
+                    <td>Counting Sort</td>
+                    <td>O(n + k)</td>
+                    <td>O(n + k)</td>
+                    <td>Counts occurrences of values and processes the counting array.</td>
+                    <td>Integer data with a small value range.</td>
+                </tr>
+                <tr>
+                    <td>Radix Sort</td>
+                    <td>O(d(n + k))</td>
+                    <td>O(n + k)</td>
+                    <td>Processes d digits, performing a stable sorting pass for each digit.</td>
+                    <td>Integers or fixed-length strings.</td>
+                </tr>
+                <tr>
+                    <td>Bucket Sort</td>
+                    <td>O(n + k)*</td>
+                    <td>O(n + k)</td>
+                    <td>Distributes elements into buckets and sorts each bucket.</td>
+                    <td>Data uniformly distributed over a known range.</td>
+                </tr>
+            </table>
+            <p>
+                <strong>Notation</strong><br>
+                <span style="padding-left: 2em;">n = Number of elements.</span><br>
+                <span style="padding-left: 2em;">k = Value range or number of buckets.</span><br>
+                <span style="padding-left: 2em;">d = Number of digits or processing passes.</span><br><br>
+                <span style="padding-left: 2em;">* Quick Sort: O(n²) worst-case time and O(n) worst-case space. Bucket Sort: O(n²) worst-case time.</span>
+            </p>
+            <p>Note: The displayed Quick Sort and Bucket Sort time complexities represent average-case performance.</p>
 
-    <h2 id="definitions">Definitions</h2>
-    <table style="width: 100%; border-collapse: collapse;">
-        <tr>
-            <td style="width: 25%;">Algorithm</td>
-            <td style="width: 75%;">A set of step-by-step instructions to solve a specific problem.</td>
-        </tr>
-        <tr>
-            <td>Data Structure</td>
-            <td>A way of organizing and storing data for efficient access and modification.</td>
-        </tr>
-        <tr>
-            <td>Time Complexity</td>
-            <td>The amount of time an algorithm takes to run as input size grows.</td>
-        </tr>
-        <tr>
-            <td>Space Complexity</td>
-            <td>The amount of memory an algorithm requires as input size grows.</td>
-        </tr>
-        <tr>
-            <td>Big O Notation</td>
-            <td>A mathematical notation describing an algorithm's time or space complexity as input size grows.</td>
-        </tr>
-        <tr>
-            <td>Polynomial</td>
-            <td>A polynomial is an expression containing variables raised to non-negative integer powers, combined using addition or subtraction.</td>
-        </tr>
-        <tr>
-            <td>Recursion</td>
-            <td>A programming technique where a function calls itself.</td>
-        </tr>
-        <tr>
-            <td>Divide and Conquer</td>
-            <td>An algorithmic technique that breaks a problem into smaller subproblems, solves them, and combines their results.</td>
-        </tr>
-        <tr>
-            <td>Brute Force</td>
-            <td>An approach that solves a problem by trying all possible solutions.</td>
-        </tr>
-        <tr>
-            <td>Prime Numbers</td>
-            <td>A natural number greater than 1 that exactly has two factors, 1 and itself.</td>
-        </tr>
-        <tr>
-            <td>Logarithm</td>
-            <td>The exponent to which a base must be raised to produce a given number.</td>
-        </tr>
-        <tr>
-            <td>Amortized Time</td>
-            <td>The average time per operation over a sequence of operations, even if individual operations have varying costs.</td>
-        </tr>
-        <tr>
-            <td>Memoization</td>
-            <td>An optimization technique that stores and reuses previously computed results to avoid redundant calculations.</td>
-        </tr>
-        <tr>
-            <td>Dynamic Programming (DP)</td>
-            <td>An algorithmic technique that solves complex problems by breaking them into smaller, overlapping subproblems and storing their results to avoid redundant calculations.</td>
-        </tr>
-        <tr>
-            <td>Top-Down Dynamic Programming</td>
-            <td>Solves a problem recursively, breaking it into smaller subproblems and using memoization to store and reuse their results.</td>
-        </tr>
-        <tr>
-            <td>Bottom-Up Dynamic Programming</td>
-            <td>Solves a problem iteratively, starting with the smallest subproblems and building up to the final solution using tabulation (storing results in a table).</td>
-        </tr>
-        <tr>
-            <td>Time-space trade-off</td>
-            <td>A programming technique in which you use additional memory (space) to reduce execution time, or reduce memory usage at the expense of execution time.</td>
-        </tr>
-        <tr>
-            <td>Bottleneck</td>
-            <td>The operation or section of an algorithm that limits its overall execution speed.</td>
-        </tr>
-        <tr>
-            <td>Hash Table</td>
-            <td>A Hash Table stores key-value pairs and uses a hash function for fast lookups.</td>
-        </tr>
-    </table>
-    <h2 id="conceptual-insights">Conceptual Insights</h2>
-    <ul>
-        <li>Big O notation measures the rate of growth, not the actual execution time</li>
-        <li>Big O (O) represents the upper bound, Big Theta (Θ) the tight bound, and Big Omega (Ω) the lower bound of an algorithm's growth rate. Big O is preferred because it helps evaluate worst-case performance, ensuring predictable upper limits as input size increases.</li>
-        <li>Constants are ignored in Big O, because it measures how execution time grows with input size, not exact execution time.</li>
-        <li>When you see an algorithm with multiple recursive calls, you’re looking at exponential runtime. Eg. O(2<sup>n</sup>)</li>
-        <li>Logarithms are important in algorithm analysis because each step halves the search space, resulting in O(log n) complexity, as in Binary Search and balanced binary trees.</li>
-        <li>A hash table uses a hash function to map keys to array indexes, providing O(1) average-time insertion, deletion and lookup.</li>
-    </ul>
-    <h2 id="polynomial">Polynomial</h2>
-    <p>A polynomial is an expression containing variables raised to non-negative integer powers, combined using addition or subtraction.</p>
-    <p>Examples:</p>
-    <table>
-        <tr>
-            <td>(3n + 5)</td>
-            <td>Linear (degree 1)</td>
-        </tr>
-        <tr>
-            <td>(4n<sup>2</sup> + 2n + 1)</td>
-            <td>Quadratic (degree 2)</td>
-        </tr>
-        <tr>
-            <td>(7n<sup>3</sup> + 5n<sup>2</sup> + 2)</td>
-            <td>Cubic (degree 3)</td>
-        </tr>
-        <tr>
-            <td>(1000n<sup>100</sup>)</td>
-            <td>Polynomial (degree 100)</td>
-        </tr>
-    </table>
-    <h2 id="prime-numbers">Prime numbers</h2>
-    <p>A natural number greater than 1 that exactly has two factors, 1 and itself. Prime numbers are important in computer science algorithms, particularly in cryptography, hashing, modular arithmetic, factorization, and number-theoretic computations</p>
-    <h2 id="big-o-complexity-classes">Big O complexity classes</h2>
-    <table>
-        <tr>
-            <td>O(1)</td>
-            <td>Constant time</td>
-        </tr>
-        <tr>
-            <td>O(log n)</td>
-            <td>Logarithmic time</td>
-        </tr>
-        <tr>
-            <td>O(n)</td>
-            <td>Linear time</td>
-        </tr>
-        <tr>
-            <td>O(n<sup>2</sup>)</td>
-            <td>Quadratic time</td>
-        </tr>
-        <tr>
-            <td>O(n<sup>3</sup>)</td>
-            <td>Cubic time</td>
-        </tr>
-        <tr>
-            <td>O(2<sup>n</sup>)</td>
-            <td>Exponential time</td>
-        </tr>
-    </table>
-    <h2 id="logarithms">Why are logarithms useful in computer science?</h2>
-    <p>Logarithms are particularly important in algorithm analysis. For example, Binary Search repeatedly divides the search space into half.</p>
-    <p>If there are 1,024 elements:</p>
-    <p>log<sub>2</sub> 1024 = 10</p>
-    <p>It takes approximately 10 halvings to reduce the search space to one element.<br>This is why Binary Search has a time complexity of:</p>
-    <p>O(log n)</p>
-    <h2 id="amortized-time">Amortized time</h2>
-    <p>The average time per operation over a sequence of operations, even if individual operations have varying costs.</p>
-    <p>Dynamic Array (e.g., C# List&lt;T&gt;):</p>
-    <p>
-        When an array becomes full, it doubles its capacity.<br>
-        &emsp;&emsp;Most insertions: O(1)<br>
-        &emsp;&emsp;Occasional resizing: O(n) (copying all elements)<br>
-        &emsp;&emsp;Average cost over many insertions: O(1) amortized time
-    </p>
-    <p>Example: Inserting 1,000 elements takes O(1) amortized time per insertion, even though some individual insertions take O(n).</p>
-    <h2 id="constants">Why Constants are ignored in Big O</h2>
-    <p>Constants are ignored in Big O because Big O measures how an algorithm's execution time grows as input size increases, not its exact execution time.</p>
-    <h3>Example 1</h3>
-    <div style="font-family: monospace;">
-        for (int i = 0; i &lt; n; i++)<br>
-        <span style="padding-left: 2em;">Console.WriteLine(i);</span>
-    </div>
-    <p>Operations: approximately n → O(n)</p>
-    <h3>Example 2</h3>
-    <div style="font-family: monospace;">
-        for (int i = 0; i &lt; n; i++)<br>
-        {<br>
-        <span style="padding-left: 2em;">Console.WriteLine(i);</span><br>
-        <span style="padding-left: 2em;">Console.WriteLine(i);</span><br>
-        <span style="padding-left: 2em;">Console.WriteLine(i);</span><br>
-        <span style="padding-left: 2em;">Console.WriteLine(i);</span><br>
-        <span style="padding-left: 2em;">Console.WriteLine(i);</span><br>
-        }
-    </div>
-    <p>Operations: approximately 5n→O(n)</p>
-    <h3>Example 3</h3>
-    <div style="font-family: monospace;">
-        for (int i = 0; i &lt; n; i++)<br>
-        <span style="padding-left: 2em;">Console.WriteLine(i);</span><br><br>
-        for (int i = 0; i &lt; n; i++)<br>
-        <span style="padding-left: 2em;">Console.WriteLine(i);</span>
-    </div>
-    <p>Operations: approximately 2n→O(n)</p>
-    <p>Constants are ignored because Big O measures growth rate, not exact operations. As n becomes sufficiently large, the growth rate matters more than the constant multiplier.</p>
-    <p>In short: Big O focuses on scalability, not absolute speed.</p>
-    <h2 id="exponential-time">Exponential time vs logarithm bases</h2>
-    <p>Logarithm bases can be ignored because they differ only by a constant factor, but exponents cannot because they change the order of growth (time complexity).</p>
-    <p>For example:</p>
-    <p>O(log<sub>2</sub> n)=O(log<sub>10</sub> n) because they differ only by a constant factor.</p>
-    <p>O(n<sup>2</sup>)&ne;O(n<sup>3</sup>) because their growth rates are fundamentally different.</p>
-    <p>Example: For (n=100):</p>
-    <p>(n<sup>2</sup>=10,000)</p>
-    <p>(n<sup>3</sup>=1,000,000)</p>
-    <h2 id="non-dominant-terms">Drop non-dominant terms</h2>
-    <p>Drop non-dominant terms means ignoring lower-growth terms in a Big O expression because the fastest-growing term dominates as n becomes large.</p>
-    <p>Example:</p>
-    <p>O(n<sup>2</sup>+5n+10)=O(n<sup>2</sup>)</p>
-    <p>O(n<sup>2</sup>+n)=O(n<sup>2</sup>)</p>
-    <p>O(n+log n)=O(n)</p>
-    <p>O(5✕2<sup>n</sup>+1000n<sup>100</sup>)=O(2<sup>n</sup>)</p>
-    <h2 id="multipart-algorithms">Multipart algorithms</h2>
-    <p>Algorithms with multiple operations or loops.</p>
-    <h3>Addition</h3>
-    <p>Sequential operations. Add their complexities O(A+B).</p>
-    <div style="font-family: monospace;">
-        for(int a : arrA)<br>
-        <span style="padding-left: 2em;">print(a)</span><br><br>
-        for(int b : arrB)<br>
-        <span style="padding-left: 2em;">print(b)</span>
-    </div>
-    <h3>Multiplication</h3>
-    <p>Nested operations. Multiply their complexities O(A✕B).</p>
-    <div style="font-family: monospace;">
-        for(int a : arrA)<br>
-        <span style="padding-left: 2em;">for(int b : arrB)</span><br>
-        <span style="padding-left: 4em;">print(a + ", " + b)</span>
-    </div>
-    <h2 id="recursive-runtime">Recursive runtime</h2>
-    <p>The time complexity of an algorithm that calls itself, determined by the number and cost of recursive calls.</p>
-    <h3>Example: Binary Search</h3>
-    <p>T(n)=T(n/2)+O(1)=O(log n)</p>
-    <p>Each recursive call halves the input size.</p>
-    <h3>Example 2</h3>
-    <div style="font-family: monospace;">
-        int f(int n) {<br>
-        <span style="padding-left: 2em;">if(n &lt;= 1){</span><br>
-        <span style="padding-left: 4em;">return 1;</span><br>
-        <span style="padding-left: 2em;">}</span><br>
-        <span style="padding-left: 2em;">return f(n-1) + f(n-1);</span><br>
-        }
-    </div>
-    <p><u>Time Complexity</u>: O(2<sup>n</sup>)</p>
-    <p>Each call makes two recursive calls, each with input n-1.</p>
-    <p>Recurrence:</p>
-    <p>T(n)=2T(n-1)+O(1)</p>
-    <p>The recursion tree doubles at every level, resulting in exponential growth.</p>
-    <p><u>Space Complexity</u>: O(n) (maximum recursion depth).</p>
-    <h2 id="memoization">Memoization</h2>
-    <p>Memoization is an optimization technique in which an algorithm stores the results of previously computed function calls and reuses them instead of recalculating them.</p>
-    <h3>Example: Fibonacci</h3>
-    <p><u>Without memoization (recursive)</u>: O(2<sup>n</sup>)</p>
-    <div style="font-family: monospace;">
-        int Fib(int n)<br>
-        {<br>
-        <span style="padding-left: 2em;">if (n &lt;= 1) return n;</span><br>
-        <span style="padding-left: 2em;">return Fib(n - 1) + Fib(n - 2);</span><br>
-        }
-    </div>
-    <p><u>With memoization (top-down DP)</u>: O(n)</p>
-    <div style="font-family: monospace;">
-        Dictionary&lt;int, int&gt; memo = new();<br><br>
-        int Fib(int n)<br>
-        {<br>
-        <span style="padding-left: 2em;">if (n &lt;= 1) return n;</span><br>
-        <span style="padding-left: 2em;">if (memo.ContainsKey(n))</span><br>
-        <span style="padding-left: 4em;">return memo[n];</span><br>
-        <span style="padding-left: 2em;">return memo[n] = Fib(n - 1) + Fib(n - 2);</span><br>
-        }
-    </div>
-    <table style="margin-top: 12px;">
-        <tr>
-            <th style="text-align: left;">Without memoization</th>
-            <th style="text-align: left;">With memoization</th>
-        </tr>
-        <tr>
-            <td>Recalculates results</td>
-            <td>Reuses stored results</td>
-        </tr>
-        <tr>
-            <td>Exponential time: O(2<sup>n</sup>)</td>
-            <td>Linear time: O(n)</td>
-        </tr>
-        <tr>
-            <td>No result caching</td>
-            <td>Uses a cache</td>
-        </tr>
-    </table>
-    <p>In one line: Memoization = Caching function results to avoid redundant calculations.<br>
-        Remember: Memoization is a top-down Dynamic Programming technique.
-    </p>
-    <h2 id="dynamic-programming">Dynamic Programming (DP)</h2>
-    <p>An algorithmic technique that solves complex problems by breaking them into smaller, overlapping subproblems and storing their results to avoid redundant calculations.</p>
-    <h2 id="top-down-dynamic-programming">Top-Down Dynamic Programming</h2>
-    <p>Solves a problem recursively, breaking it into smaller subproblems and using memoization to store and reuse their results.</p>
-    <h2 id="bottom-up-dynamic-programming">Bottom-Up Dynamic Programming</h2>
-    <p>Solves a problem iteratively, starting with the smallest subproblems and building up to the final solution using tabulation (storing results in a table).</p>
-    <h2 id="top-down-bottom-up">Top-Down vs Bottom-Up</h2>
-    <table style="margin-top: 12px;">
-        <tr>
-            <th style="text-align: left;">Top-Down</th>
-            <th style="text-align: left;">Bottom-Up</th>
-        </tr>
-        <tr>
-            <td>Recursion + Memoization</td>
-            <td>Iteration + Tabulation</td>
-        </tr>
-        <tr>
-            <td>Starts with the main problem</td>
-            <td>Starts with the smallest subproblems</td>
-        </tr>
-        <tr>
-            <td>Solves subproblems as needed</td>
-            <td>Builds solutions progressively</td>
-        </tr>
-    </table>
-    <p>
-        Remember:<br>
-        <span style="padding-left: 2em;">Memoization = Top-Down DP.</span><br>
-        <span style="padding-left: 2em;">Tabulation = Bottom-Up DP.</span>
-    </p>
-    <h2 id="thinking-recursively">Thinking Recursively</h2>
-    <p>The key to solving a problem recursively is to stop thinking about solving the entire problem and instead think about solving a smaller version of the same problem.</p>
-    <p>Use this five-step approach.</p>
-        <p>How to think recursively<br>
-        <span style="padding-left: 2em;">1. Identify the problem: What exactly do you need to solve?</span><br>
-        <span style="padding-left: 2em;">2. Find the base case: What is the simplest input for which you already know the answer?</span><br>
-        <span style="padding-left: 2em;">3. Break it down: How can you express the problem in terms of a smaller instance of itself?</span><br>
-        <span style="padding-left: 2em;">4. Make the recursive call: Assume the smaller instance can be solved correctly.</span><br>
-        <span style="padding-left: 2em;">5. Combine the results: How can you use the smaller result to solve the original problem?</span>
-    </p>
-    <p>Example: Calculate the factorial of n</p>
-    <p>n!=n✕(n-1)!</p>
-    <div style="font-family: monospace;">
-        int Factorial(int n)<br>
-        {<br>
-        <span style="padding-left: 2em;">if (n &lt;= 1) return 1; &nbsp;&nbsp;// Base case</span><br>
-        <span style="padding-left: 2em;">return n * Factorial(n - 1); // Recursive case</span><br>
-        }
-    </div>
-    <table style="margin-top: 12px;">
-        <tr>
-            <th style="text-align: left;">Step</th>
-            <th style="text-align: left;">Question</th>
-            <th style="text-align: left;">Answer</th>
-        </tr>
-        <tr>
-            <td>Problem</td>
-            <td>What do I need?</td>
-            <td>Calculate n!</td>
-        </tr>
-        <tr>
-            <td>Base case</td>
-            <td>When can I stop?</td>
-            <td>n = 1</td>
-        </tr>
-        <tr>
-            <td>Smaller problem</td>
-            <td>Can I reduce it?</td>
-            <td>Calculate (n-1)!</td>
-        </tr>
-        <tr>
-            <td>Recursive call</td>
-            <td>How?</td>
-            <td>Factorial(n-1)</td>
-        </tr>
-        <tr>
-            <td>Combine</td>
-            <td>How do I get the answer?</td>
-            <td>Multiply by n</td>
-        </tr>
-    </table>
-    <p>The most important mental model</p>
-    <p>
-        When designing a recursive solution, ask yourself three questions:<br>
-        <span style="padding-left: 2em;">1. What is the smallest problem I can solve directly?</span><br>
-        <span style="padding-left: 2em;">2. How can I reduce the current problem to a smaller version of itself?</span><br>
-        <span style="padding-left: 2em;">3. Assuming the smaller problem is already solved, how do I construct my answer?</span>
-    </p>
-    <div style="border: 1px solid #ccc; border-radius: 8px; padding: 12px; margin: 12px 0;">
-        <strong>Remember this principle:</strong><br><br>
-        Don't try to mentally execute every recursive call. Trust that the recursive call solves the smaller problem correctly. Focus on defining the relationship between the current problem and the smaller problem.
-    </div>
-    <p>This is called recursive thinking. Mastering this mental model is more important than memorising recursive code patterns.</p>
+            <h2 id="popular-searching-algorithms">Popular Searching Algorithms</h2>
+            <table>
+                <tr>
+                    <th style="text-align: left;">Algorithm</th>
+                    <th style="text-align: left;">Time Complexity (Big O)</th>
+                    <th style="text-align: left;">Space Complexity</th>
+                    <th style="text-align: left;">Basis of Complexity</th>
+                    <th style="text-align: left;">Suitable Situation</th>
+                </tr>
+                <tr>
+                    <td>Linear Search</td>
+                    <td>O(n)</td>
+                    <td>O(1)</td>
+                    <td>Checks elements one by one until the target is found or the array ends.</td>
+                    <td>Unsorted arrays or small datasets.</td>
+                </tr>
+                <tr>
+                    <td>Binary Search</td>
+                    <td>O(log n)</td>
+                    <td>O(1)*</td>
+                    <td>Eliminates half of the remaining search space in every iteration.</td>
+                    <td>Sorted arrays with efficient random access.</td>
+                </tr>
+                <tr>
+                    <td>Hash Table Search</td>
+                    <td>O(1)*</td>
+                    <td>O(n)</td>
+                    <td>Uses a hash function to calculate the location of a key, avoiding a sequential search.</td>
+                    <td>Fast key-based lookups; dictionaries and sets.</td>
+                </tr>
+                <tr>
+                    <td>Jump Search</td>
+                    <td>O(√n)</td>
+                    <td>O(1)</td>
+                    <td>Jumps ahead in fixed-size blocks, then performs a linear search within the relevant block.</td>
+                    <td>Sorted arrays when binary search is not suitable.</td>
+                </tr>
+                <tr>
+                    <td>Interpolation Search</td>
+                    <td>O(log log n)*</td>
+                    <td>O(1)</td>
+                    <td>Estimates the target's position based on its value, reducing the search range.</td>
+                    <td>Sorted, uniformly distributed numeric data.</td>
+                </tr>
+                <tr>
+                    <td>Exponential Search</td>
+                    <td>O(log n)</td>
+                    <td>O(1)</td>
+                    <td>Doubles the search range until the target is bracketed, then applies binary search.</td>
+                    <td>Sorted arrays, especially when the target is near the beginning or the size is unknown.</td>
+                </tr>
+            </table>
+            <p>
+                <strong>Notation and important notes</strong><br>
+                <span style="padding-left: 2em;">n = Number of elements.</span><br>
+                <span style="padding-left: 2em;">* Binary Search: O(log n) worst-case time.</span><br>
+                <span style="padding-left: 2em;">* Hash Table: O(1) average-case lookup; O(n) worst case due to collisions.</span><br>
+                <span style="padding-left: 2em;">* Interpolation Search: O(n) worst case; O(log log n) average under suitable uniform-distribution assumptions.</span><br>
+                <span style="padding-left: 2em;">* Binary Search on a sorted array uses O(1) auxiliary space iteratively, but O(log n) recursively.</span>
+            </p>
+            <p>Key takeaway</p>
+            <table>
+                <tr>
+                    <th style="text-align: left;">Situation</th>
+                    <th style="text-align: left;">Recommended Algorithm</th>
+                </tr>
+                <tr>
+                    <td>Unsorted data</td>
+                    <td>Linear Search</td>
+                </tr>
+                <tr>
+                    <td>Sorted data</td>
+                    <td>Binary Search</td>
+                </tr>
+                <tr>
+                    <td>Frequent key-based lookups</td>
+                    <td>Hash Table</td>
+                </tr>
+                <tr>
+                    <td>Sorted, uniformly distributed numeric data</td>
+                    <td>Interpolation Search</td>
+                </tr>
+                <tr>
+                    <td>Sorted data with unknown size</td>
+                    <td>Exponential Search</td>
+                </tr>
+            </table>
+            <p>Important: Binary Search requires sorted data, whereas Hash Table lookup does not.</p>
 
-    <h2 id="power-of-2-table">Power of 2 Table</h2>
-    <p>Powers of 2 help understand scalability and memory limitations by illustrating how resource consumption grows as input size increases and how much data a system or data type can represent using binary representation.</p>
-    <table>
-        <tr>
-            <th style="text-align: left;">Power of 2</th>
-            <th style="text-align: left;">Exact Value (2ⁿ)</th>
-            <th style="text-align: left;">Approximate Magnitude</th>
-            <th style="text-align: left;">Equivalent Storage Capacity</th>
-        </tr>
-        <tr>
-            <td>7</td>
-            <td>128</td>
-            <td></td>
-            <td></td>
-        </tr>
-        <tr>
-            <td>8</td>
-            <td>256</td>
-            <td></td>
-            <td></td>
-        </tr>
-        <tr>
-            <td>10</td>
-            <td>1,024</td>
-            <td>1 thousand</td>
-            <td>1 KB</td>
-        </tr>
-        <tr>
-            <td>16</td>
-            <td>65,536</td>
-            <td></td>
-            <td>64 KB</td>
-        </tr>
-        <tr>
-            <td>20</td>
-            <td>1,048,576</td>
-            <td>1 million</td>
-            <td>1 MB</td>
-        </tr>
-        <tr>
-            <td>30</td>
-            <td>1,073,741,824</td>
-            <td>1 billion</td>
-            <td>1 GB</td>
-        </tr>
-        <tr>
-            <td>32</td>
-            <td>4,294,967,296</td>
-            <td></td>
-            <td>4 GB</td>
-        </tr>
-        <tr>
-            <td>40</td>
-            <td>1,099,511,627,776</td>
-            <td>1 trillion</td>
-            <td>1 TB</td>
-        </tr>
-    </table>
+            <h2 id="hash-table">Hash Table</h2>
+            <p>A Hash Table is a data structure that stores data as key-value pairs and uses a hash function to calculate where each value should be stored, enabling very fast lookups.</p>
+            <h3>How it works</h3>
+            <p>A hash table uses three main components:</p>
+            <ol>
+                <li>Key: Identifies the data.</li>
+                <li>Hash Function: Converts the key into an array index.</li>
+                <li>Array (Buckets): Stores the values at the calculated indexes.</li>
+            </ol>
+            <h3>Time complexity</h3>
+            <table>
+                <tr>
+                    <th><u>Operation</u></th>
+                    <th><u>Average</u></th>
+                    <th><u>Worst</u></th>
+                </tr>
+                <tr>
+                    <td>Search</td>
+                    <td>O(1)</td>
+                    <td>O(n)</td>
+                </tr>
+                <tr>
+                    <td>Insert</td>
+                    <td>O(1)</td>
+                    <td>O(n)</td>
+                </tr>
+                <tr>
+                    <td>Delete</td>
+                    <td>O(1)</td>
+                    <td>O(n)</td>
+                </tr>
+            </table>
+            <h3>What is a hash collision?</h3>
+            <p>A collision occurs when two different keys produce the same array index.</p>
+            <p>Common collision-resolution techniques:</p>
+            <ul>
+                <li>Chaining: Store multiple entries in the same bucket, typically using a linked structure.</li>
+                <li>Open Addressing: Find another available slot in the array.</li>
+            </ul>
+            <h3>Why are hash tables important in programming?</h3>
+            <ul>
+                <li>Fast lookups in large datasets.</li>
+                <li>Avoiding repeated linear searches.</li>
+                <li>Optimizing algorithms using the time-space trade-off.</li>
+                <li>Implementing caches, dictionaries and sets.</li>
+                <li>Supporting memoization in dynamic programming.</li>
+            </ul>
+            <p>💡 In C#, Dictionary<TKey, TValue> is implemented using a hash-table-based approach.</p>
 
-    <h2 id="popular-sorting-algorithms">Popular Sorting Algorithms</h2>
-    <table>
-        <tr>
-            <th style="text-align: left;">Algorithm</th>
-            <th style="text-align: left;">Time Complexity (Big O)</th>
-            <th style="text-align: left;">Space Complexity</th>
-            <th style="text-align: left;">Basis of Complexity</th>
-            <th style="text-align: left;">Suitable Situation</th>
-        </tr>
-        <tr>
-            <td>Bubble Sort</td>
-            <td>O(n²)</td>
-            <td>O(1)</td>
-            <td>Repeatedly compares adjacent elements across multiple passes.</td>
-            <td>Educational purposes; very small or nearly sorted arrays.</td>
-        </tr>
-        <tr>
-            <td>Selection Sort</td>
-            <td>O(n²)</td>
-            <td>O(1)</td>
-            <td>Scans the remaining elements to find the minimum in every pass.</td>
-            <td>Small arrays when minimizing swaps is important.</td>
-        </tr>
-        <tr>
-            <td>Insertion Sort</td>
-            <td>O(n²)</td>
-            <td>O(1)</td>
-            <td>Each element may need to be compared with and shifted past multiple preceding elements.</td>
-            <td>Small or nearly sorted arrays.</td>
-        </tr>
-        <tr>
-            <td>Merge Sort</td>
-            <td>O(n log n)</td>
-            <td>O(n)</td>
-            <td>Divides the array into log n levels and merges n elements at each level.</td>
-            <td>Large datasets requiring stable sorting and predictable performance.</td>
-        </tr>
-        <tr>
-            <td>Quick Sort</td>
-            <td>O(n log n)*</td>
-            <td>O(log n)*</td>
-            <td>Partitions elements around a pivot, ideally producing balanced partitions.</td>
-            <td>General-purpose in-memory sorting; often fast in practice.</td>
-        </tr>
-        <tr>
-            <td>Heap Sort</td>
-            <td>O(n log n)</td>
-            <td>O(1)</td>
-            <td>Builds a heap and performs n extractions, each taking O(log n).</td>
-            <td>Large datasets requiring guaranteed performance and constant auxiliary space.</td>
-        </tr>
-        <tr>
-            <td>Counting Sort</td>
-            <td>O(n + k)</td>
-            <td>O(n + k)</td>
-            <td>Counts occurrences of values and processes the counting array.</td>
-            <td>Integer data with a small value range.</td>
-        </tr>
-        <tr>
-            <td>Radix Sort</td>
-            <td>O(d(n + k))</td>
-            <td>O(n + k)</td>
-            <td>Processes d digits, performing a stable sorting pass for each digit.</td>
-            <td>Integers or fixed-length strings.</td>
-        </tr>
-        <tr>
-            <td>Bucket Sort</td>
-            <td>O(n + k)*</td>
-            <td>O(n + k)</td>
-            <td>Distributes elements into buckets and sorts each bucket.</td>
-            <td>Data uniformly distributed over a known range.</td>
-        </tr>
-    </table>
-    <p>
-        <strong>Notation</strong><br>
-        <span style="padding-left: 2em;">n = Number of elements.</span><br>
-        <span style="padding-left: 2em;">k = Value range or number of buckets.</span><br>
-        <span style="padding-left: 2em;">d = Number of digits or processing passes.</span><br><br>
-        <span style="padding-left: 2em;">* Quick Sort: O(n²) worst-case time and O(n) worst-case space. Bucket Sort: O(n²) worst-case time.</span>
-    </p>
-    <p>Note: The displayed Quick Sort and Bucket Sort time complexities represent average-case performance.</p>
-
-    <h2 id="popular-searching-algorithms">Popular Searching Algorithms</h2>
-    <table>
-        <tr>
-            <th style="text-align: left;">Algorithm</th>
-            <th style="text-align: left;">Time Complexity (Big O)</th>
-            <th style="text-align: left;">Space Complexity</th>
-            <th style="text-align: left;">Basis of Complexity</th>
-            <th style="text-align: left;">Suitable Situation</th>
-        </tr>
-        <tr>
-            <td>Linear Search</td>
-            <td>O(n)</td>
-            <td>O(1)</td>
-            <td>Checks elements one by one until the target is found or the array ends.</td>
-            <td>Unsorted arrays or small datasets.</td>
-        </tr>
-        <tr>
-            <td>Binary Search</td>
-            <td>O(log n)</td>
-            <td>O(1)*</td>
-            <td>Eliminates half of the remaining search space in every iteration.</td>
-            <td>Sorted arrays with efficient random access.</td>
-        </tr>
-        <tr>
-            <td>Hash Table Search</td>
-            <td>O(1)*</td>
-            <td>O(n)</td>
-            <td>Uses a hash function to calculate the location of a key, avoiding a sequential search.</td>
-            <td>Fast key-based lookups; dictionaries and sets.</td>
-        </tr>
-        <tr>
-            <td>Jump Search</td>
-            <td>O(√n)</td>
-            <td>O(1)</td>
-            <td>Jumps ahead in fixed-size blocks, then performs a linear search within the relevant block.</td>
-            <td>Sorted arrays when binary search is not suitable.</td>
-        </tr>
-        <tr>
-            <td>Interpolation Search</td>
-            <td>O(log log n)*</td>
-            <td>O(1)</td>
-            <td>Estimates the target's position based on its value, reducing the search range.</td>
-            <td>Sorted, uniformly distributed numeric data.</td>
-        </tr>
-        <tr>
-            <td>Exponential Search</td>
-            <td>O(log n)</td>
-            <td>O(1)</td>
-            <td>Doubles the search range until the target is bracketed, then applies binary search.</td>
-            <td>Sorted arrays, especially when the target is near the beginning or the size is unknown.</td>
-        </tr>
-    </table>
-    <p>
-        <strong>Notation and important notes</strong><br>
-        <span style="padding-left: 2em;">n = Number of elements.</span><br>
-        <span style="padding-left: 2em;">* Binary Search: O(log n) worst-case time.</span><br>
-        <span style="padding-left: 2em;">* Hash Table: O(1) average-case lookup; O(n) worst case due to collisions.</span><br>
-        <span style="padding-left: 2em;">* Interpolation Search: O(n) worst case; O(log log n) average under suitable uniform-distribution assumptions.</span><br>
-        <span style="padding-left: 2em;">* Binary Search on a sorted array uses O(1) auxiliary space iteratively, but O(log n) recursively.</span>
-    </p>
-    <p>Key takeaway</p>
-    <table>
-        <tr>
-            <th style="text-align: left;">Situation</th>
-            <th style="text-align: left;">Recommended Algorithm</th>
-        </tr>
-        <tr>
-            <td>Unsorted data</td>
-            <td>Linear Search</td>
-        </tr>
-        <tr>
-            <td>Sorted data</td>
-            <td>Binary Search</td>
-        </tr>
-        <tr>
-            <td>Frequent key-based lookups</td>
-            <td>Hash Table</td>
-        </tr>
-        <tr>
-            <td>Sorted, uniformly distributed numeric data</td>
-            <td>Interpolation Search</td>
-        </tr>
-        <tr>
-            <td>Sorted data with unknown size</td>
-            <td>Exponential Search</td>
-        </tr>
-    </table>
-    <p>Important: Binary Search requires sorted data, whereas Hash Table lookup does not.</p>
-
-    <h2 id="hash-table">Hash Table</h2>
-    <p>A Hash Table is a data structure that stores data as key-value pairs and uses a hash function to calculate where each value should be stored, enabling very fast lookups.</p>
-    <h3>How it works</h3>
-    <p>A hash table uses three main components:</p>
-    <ol>
-        <li>Key: Identifies the data.</li>
-        <li>Hash Function: Converts the key into an array index.</li>
-        <li>Array (Buckets): Stores the values at the calculated indexes.</li>
-    </ol>
-    <h3>Time complexity</h3>
-    <table>
-        <tr>
-            <th><u>Operation</u></th>
-            <th><u>Average</u></th>
-            <th><u>Worst</u></th>
-        </tr>
-        <tr>
-            <td>Search</td>
-            <td>O(1)</td>
-            <td>O(n)</td>
-        </tr>
-        <tr>
-            <td>Insert</td>
-            <td>O(1)</td>
-            <td>O(n)</td>
-        </tr>
-        <tr>
-            <td>Delete</td>
-            <td>O(1)</td>
-            <td>O(n)</td>
-        </tr>
-    </table>
-    <h3>What is a hash collision?</h3>
-    <p>A collision occurs when two different keys produce the same array index.</p>
-    <p>Common collision-resolution techniques:</p>
-    <ul>
-        <li>Chaining: Store multiple entries in the same bucket, typically using a linked structure.</li>
-        <li>Open Addressing: Find another available slot in the array.</li>
-    </ul>
-    <h3>Why are hash tables important in programming?</h3>
-    <ul>
-        <li>Fast lookups in large datasets.</li>
-        <li>Avoiding repeated linear searches.</li>
-        <li>Optimizing algorithms using the time-space trade-off.</li>
-        <li>Implementing caches, dictionaries and sets.</li>
-        <li>Supporting memoization in dynamic programming.</li>
-    </ul>
-    <p>💡 In C#, Dictionary<TKey, TValue> is implemented using a hash-table-based approach.</p>
-
-    <h2 id="problems">Problems</h2>
-    <h3 id="prime-checking">1. Check if a number is prime</h3>
-    <div style="font-family: monospace;">
-        bool isPrime(int n){<br>
-        <span style="padding-left: 2em;">for(int x = 2; x*x &lt;= n; x++){</span><br>
-        <span style="padding-left: 4em;">if(n % x == 0){</span><br>
-        <span style="padding-left: 6em;">return false;</span><br>
-        <span style="padding-left: 4em;">}</span><br>
-        <span style="padding-left: 2em;">}</span><br>
-        }
-    </div>
-    <p><u>Time Complexity</u>: O(&radic;n)</p>
-    <h3 id="factorial">2. Compute n! (n factorial)</h3>
-    <div style="font-family: monospace;">
-        int factorial(int n){<br>
-        <span style="padding-left: 2em;">if(n &lt; 0){</span><br>
-        <span style="padding-left: 4em;">return -1;</span><br>
-        <span style="padding-left: 2em;">} else if(n == 0) {</span><br>
-        <span style="padding-left: 4em;">return 1;</span><br>
-        <span style="padding-left: 2em;">} else {</span><br>
-        <span style="padding-left: 4em;">return n * factorial(n-1);</span><br>
-        <span style="padding-left: 2em;">}</span><br>
-        }
-    </div>
-    <p>Each recursive call decreases n by 1 until it reaches 0.<br>
-        <u>Time Complexity</u>: O(n)</p>
-    <h3 id="fibonacci">3. Compute the n<sup>th</sup> Fibonacci number</h3>
-    <div style="font-family: monospace;">
-        int fib(int n){<br>
-        <span style="padding-left: 2em;">if(n &lt;= 0) return 0;</span><br>
-        <span style="padding-left: 2em;">else if(n == 1) return 1;</span><br>
-        <span style="padding-left: 2em;">return fib(n-1) + fib(n-2);</span><br>
-        }
-    </div>
-    <p><u>Time Complexity</u>: O(2<sup>n</sup>)</p>
-    <h3 id="integer-division">4. Integer division</h3>
-    <div style="font-family: monospace;">
-        int div(int a, int b){<br>
-        <span style="padding-left: 2em;">int count = 0;</span><br>
-        <span style="padding-left: 2em;">int sum = b;</span><br>
-        <span style="padding-left: 2em;">while(sum &lt;= a) {</span><br>
-        <span style="padding-left: 4em;">sum += b;</span><br>
-        <span style="padding-left: 4em;">count++;</span><br>
-        <span style="padding-left: 2em;">}</span><br>
-        <span style="padding-left: 2em;">return count;</span><br>
-        }
-    </div>
-    <p><u>Time Complexity</u>: O(a/b). The variable count will eventually equal a/b. The while loop iterates count times. Therefore, it iterates a/b times.</p>
-    <h3 id="sum-of-digits">5. Sum the digits in a number</h3>
-    <div style="font-family: monospace;">
-        int sumDigits(int n){<br>
-        <span style="padding-left: 2em;">int sum = 0;</span><br>
-        <span style="padding-left: 2em;">while (n &gt; 0){</span><br>
-        <span style="padding-left: 4em;">sum += n % 10; //Extracts the last digit (remainder after division by 10).</span><br>
-        <span style="padding-left: 4em;">n /= 10; //Removes the last digit (integer division).</span><br>
-        <span style="padding-left: 2em;">}</span><br>
-        <span style="padding-left: 2em;">return sum;</span><br>
-        }
-    </div>
-    <ul>
-        <li>The runtime is proportional to the number of digits in the input number.</li>
-        <li>A number with d digits can have a value up to 10<sup>d</sup> - 1.</li>
-        <li>Therefore, n &lt; 10<sup>d</sup>.</li>
-        <li>Taking logarithms: log<sub>10</sub> n &lt; d.</li>
-        <li>Thus, the number of digits is proportional to log n.</li>
-    </ul>
-    <p><u>Time Complexity</u>: O(log n)</p>
+            <h2 id="problems">Problems</h2>
+            <h3 id="prime-checking">1. Check if a number is prime</h3>
+            <div style="font-family: monospace;">
+                bool isPrime(int n){<br>
+                <span style="padding-left: 2em;">for(int x = 2; x*x &lt;= n; x++){</span><br>
+                <span style="padding-left: 4em;">if(n % x == 0){</span><br>
+                <span style="padding-left: 6em;">return false;</span><br>
+                <span style="padding-left: 4em;">}</span><br>
+                <span style="padding-left: 2em;">}</span><br>
+                }
+            </div>
+            <p><u>Time Complexity</u>: O(&radic;n)</p>
+            <h3 id="factorial">2. Compute n! (n factorial)</h3>
+            <div style="font-family: monospace;">
+                int factorial(int n){<br>
+                <span style="padding-left: 2em;">if(n &lt; 0){</span><br>
+                <span style="padding-left: 4em;">return -1;</span><br>
+                <span style="padding-left: 2em;">} else if(n == 0) {</span><br>
+                <span style="padding-left: 4em;">return 1;</span><br>
+                <span style="padding-left: 2em;">} else {</span><br>
+                <span style="padding-left: 4em;">return n * factorial(n-1);</span><br>
+                <span style="padding-left: 2em;">}</span><br>
+                }
+            </div>
+            <p>Each recursive call decreases n by 1 until it reaches 0.<br>
+                <u>Time Complexity</u>: O(n)</p>
+            <h3 id="fibonacci">3. Compute the n<sup>th</sup> Fibonacci number</h3>
+            <div style="font-family: monospace;">
+                int fib(int n){<br>
+                <span style="padding-left: 2em;">if(n &lt;= 0) return 0;</span><br>
+                <span style="padding-left: 2em;">else if(n == 1) return 1;</span><br>
+                <span style="padding-left: 2em;">return fib(n-1) + fib(n-2);</span><br>
+                }
+            </div>
+            <p><u>Time Complexity</u>: O(2<sup>n</sup>)</p>
+            <h3 id="integer-division">4. Integer division</h3>
+            <div style="font-family: monospace;">
+                int div(int a, int b){<br>
+                <span style="padding-left: 2em;">int count = 0;</span><br>
+                <span style="padding-left: 2em;">int sum = b;</span><br>
+                <span style="padding-left: 2em;">while(sum &lt;= a) {</span><br>
+                <span style="padding-left: 4em;">sum += b;</span><br>
+                <span style="padding-left: 4em;">count++;</span><br>
+                <span style="padding-left: 2em;">}</span><br>
+                <span style="padding-left: 2em;">return count;</span><br>
+                }
+            </div>
+            <p><u>Time Complexity</u>: O(a/b). The variable count will eventually equal a/b. The while loop iterates count times. Therefore, it iterates a/b times.</p>
+            <h3 id="sum-of-digits">5. Sum the digits in a number</h3>
+            <div style="font-family: monospace;">
+                int sumDigits(int n){<br>
+                <span style="padding-left: 2em;">int sum = 0;</span><br>
+                <span style="padding-left: 2em;">while (n &gt; 0){</span><br>
+                <span style="padding-left: 4em;">sum += n % 10; //Extracts the last digit (remainder after division by 10).</span><br>
+                <span style="padding-left: 4em;">n /= 10; //Removes the last digit (integer division).</span><br>
+                <span style="padding-left: 2em;">}</span><br>
+                <span style="padding-left: 2em;">return sum;</span><br>
+                }
+            </div>
+            <ul>
+                <li>The runtime is proportional to the number of digits in the input number.</li>
+                <li>A number with d digits can have a value up to 10<sup>d</sup> - 1.</li>
+                <li>Therefore, n &lt; 10<sup>d</sup>.</li>
+                <li>Taking logarithms: log<sub>10</sub> n &lt; d.</li>
+                <li>Thus, the number of digits is proportional to log n.</li>
+            </ul>
+            <p><u>Time Complexity</u>: O(log n)</p>
+        </article>
+    </main>
 </body>
 </html>

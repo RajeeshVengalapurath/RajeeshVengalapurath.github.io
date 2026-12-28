@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithms & Problem Solving</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .author-info {
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 16px;
+            max-width: 500px;
+            font-family: Arial, sans-serif;
+        }
+
+        .author-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #f1f3f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .author-details {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .author-details strong {
+            font-size: 15px;
+            color: #222;
+        }
+
+        .author-details span {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .author-info p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #666;
+            margin: 14px 0 0;
+        }
+
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Object-oriented Design Principles</h1>
+            <div class="author-info">
+                <div class="author-header">
+                    <div class="author-avatar">
+                        <span>R</span>
+                    </div>
+                    <div class="author-details">
+                        <strong>Rajeesh Vengalapurath</strong>
+                        <span>Software Developer</span>
+                    </div>
+                </div>
+
+                <p>
+                    Independent study and exploration of object-oriented design principles, 
+                    software architecture and design patterns.
+                </p>
+            </div>
+        </header>
+        <nav>
+            <h2>Contents</h2>
+            <ul>
+                <li><a href="#solid-principles">SOLID Principles</a></li>
+                <li><a href="#separation-of-concerns">Separation of Concerns</a></li>
+                <li><a href="#pipelines">Pipelines</a></li>
+            </ul>
+        </nav>
+        <article>
+            <section id="solid-principles">
+                <h2>SOLID Principles</h2>
+                <p>Five object-oriented design principles that improve software maintainability, flexibility, and extensibility.<br>
+                SOLID principles were introduced and popularised by Robert C. Martin (Uncle Bob).</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="text-align: left;">Principle</th>
+                            <th style="text-align: left;">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Single-responsibility principle (SRP)</td>
+                            <td>A class should have only one reason to change.</td>
+                        </tr>
+                        <tr>
+                            <td>Open–closed principle (OCP)</td>
+                            <td>Software entities (classes, modules, functions, etc.) should be open for extension but closed for modification.</td>
+                        </tr>
+                        <tr>
+                            <td>Liskov substitution principle (LSP)</td>
+                            <td>Derived classes must be substitutable for their base classes without breaking functionality.</td>
+                        </tr>
+                        <tr>
+                            <td>Interface segregation principle (ISP)</td>
+                            <td>Clients should not be forced to depend on interfaces they do not use.</td>
+                        </tr>
+                        <tr>
+                            <td>Dependency inversion principle (DIP)</td>
+                            <td>High-level modules should depend on abstractions, not low-level modules.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            <section id="separation-of-concerns">
+                <h2>Separation of Concerns</h2>
+                <dl>
+                    <dt>MVC Architecture</dt>
+                    <dd>Separates an application into Model (data), View (UI), and Controller (input handling).</dd>
+
+                    <dt>Dependency Injection (DI)</dt>
+                    <dd>A technique for reducing coupling by providing dependencies from outside a class, typically through constructors or properties.</dd>
+
+                    <dt>Aspect-Oriented Programming (AOP)</dt>
+                    <dd>Separates cross-cutting concerns, such as logging, security, and caching, from core business logic.</dd>
+
+                    <dt>Separation of UI and Business Logic</dt>
+                    <dd>Keeps presentation code separate from business logic to reduce coupling and simplify maintenance.</dd>
+
+                    <dt>Separation of Data Access and Business Logic</dt>
+                    <dd>Keeps data access code separate from business logic to reduce coupling and improve maintainability.</dd>
+                </dl>
+            </section>
+            <section id="pipelines">
+                <h2>Pipelines</h2>
+                <p>A processing model that divides a job into sequential stages, allowing different stages to execute concurrently.</p>
+                <ul>
+                    <li>The pipeline pattern improves code modularity, decoupling, testability, and readability.</li>
+                    <li>Pipeline Implementation: Can use interfaces, delegates, lambdas, builders, or plugins; ASP.NET Core middleware uses delegates.</li>
+                </ul>
+            </section>
+        </article>
+    </main>
+</body>
+</html>

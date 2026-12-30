@@ -87,6 +87,7 @@
                 <li><a href="#solid-principles">SOLID Principles</a></li>
                 <li><a href="#separation-of-concerns">Separation of Concerns</a></li>
                 <li><a href="#pipelines">Pipelines</a></li>
+                <li><a href="#clean-architecture">Clean Architecture</a></li>
             </ul>
         </nav>
         <article>
@@ -151,6 +152,59 @@
                     <li>The pipeline pattern improves code modularity, decoupling, testability, and readability.</li>
                     <li>Pipeline Implementation: Can use interfaces, delegates, lambdas, builders, or plugins; ASP.NET Core middleware uses delegates.</li>
                 </ul>
+            </section>
+            <section id="clean-architecture">
+                <h2>Clean Architecture</h2>
+                <p>Clean Architecture is a software architectural approach that separates business logic from infrastructure, frameworks, databases, and UI concerns, making the application maintainable, testable, and independent of external technologies.</p>
+                <h3>Core principle</h3>
+                <p>Dependencies must point inward: The inner layers must never depend on the outer layers.</p>
+                <h3>Four main layers</h3>
+                <table>
+                    <tr>
+                        <th style="text-align: left;"><u>Layer</u></th>
+                        <th style="text-align: left;"><u>Responsibility</u></th>
+                    </tr>
+                    <tr>
+                        <td>Entities</td>
+                        <td>Core business rules and domain models</td>
+                    </tr>
+                    <tr>
+                        <td>Use Cases</td>
+                        <td>Application-specific business logic</td>
+                    </tr>
+                    <tr>
+                        <td>Interface Adapters</td>
+                        <td>Controllers, presenters, repositories, DTOs</td>
+                    </tr>
+                    <tr>
+                        <td>Frameworks &amp; Drivers</td>
+                        <td>Database, UI, external frameworks, APIs</td>
+                    </tr>
+                </table>
+                <h3>Key principles</h3>
+                <dl>
+                    <dt>1. Separation of Concerns</dt>
+                    <dd>Each component has a distinct responsibility.</dd>
+
+                    <dt>2. Dependency Inversion</dt>
+                    <dd>High-level modules don't depend on low-level modules.</dd>
+
+                    <dt>3. Framework Independence</dt>
+                    <dd>Business logic isn't tied to a particular framework.</dd>
+
+                    <dt>4. Database Independence</dt>
+                    <dd>Business rules don't depend on a specific database.</dd>
+
+                    <dt>5. Testability</dt>
+                    <dd>Core business logic can be tested independently.</dd>
+                </dl>
+                <h3>Dependency direction</h3>
+                <table>
+                    <tr><td>WebAPI</td><td>➜ Application</td></tr>
+                    <tr><td>Infrastructure</td><td>➜ Application</td></tr>
+                    <tr><td>Application</td><td>➜ Domain</td></tr>
+                    <tr><td>Domain</td><td>➜ Nothing</td></tr>
+                </table>
             </section>
         </article>
     </main>

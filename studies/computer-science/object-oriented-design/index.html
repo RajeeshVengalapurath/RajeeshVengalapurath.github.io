@@ -88,6 +88,7 @@
                 <li><a href="#separation-of-concerns">Separation of Concerns</a></li>
                 <li><a href="#pipelines">Pipelines</a></li>
                 <li><a href="#clean-architecture">Clean Architecture</a></li>
+                <li><a href="#domain-driven-design">Domain-Driven Design (DDD)</a></li>
             </ul>
         </nav>
         <article>
@@ -205,6 +206,45 @@
                     <tr><td>Application</td><td>➜ Domain</td></tr>
                     <tr><td>Domain</td><td>➜ Nothing</td></tr>
                 </table>
+            </section>
+            <section id="domain-driven-design">
+                <h2>Domain-Driven Design (DDD)</h2>
+                <p>Domain-Driven Design (DDD) is a software design approach that structures software around business domains, using domain models and business rules to represent real-world business complexity.</p>
+                <h3>Core concepts</h3>
+                <dl>
+                    <dt>Domain</dt>
+                    <dd>Business area the software addresses</dd>
+
+                    <dt>Subdomain</dt>
+                    <dd>A distinct part of the business domain</dd>
+
+                    <dt>Bounded Context</dt>
+                    <dd>Explicit boundary of a domain model</dd>
+
+                    <dt>Entity</dt>
+                    <dd>Object with a unique identity</dd>
+
+                    <dt>Value Object</dt>
+                    <dd>Object defined by its attributes</dd>
+
+                    <dt>Aggregate</dt>
+                    <dd>Cluster of domain objects treated as a consistency unit</dd>
+
+                    <dt>Aggregate Root</dt>
+                    <dd>Entry point for modifying an aggregate</dd>
+
+                    <dt>Repository</dt>
+                    <dd>Abstraction for retrieving and persisting aggregates</dd>
+
+                    <dt>Domain Service</dt>
+                    <dd>Business logic that doesn't naturally belong to an entity or value object</dd>
+
+                    <dt>Domain Event</dt>
+                    <dd>Something significant that happened in the domain</dd>
+
+                    <dt>Ubiquitous Language</dt>
+                    <dd>Shared terminology between developers and domain experts</dd>
+                </dl>
             </section>
         </article>
     </main>

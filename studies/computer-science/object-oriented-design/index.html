@@ -89,6 +89,7 @@
                 <li><a href="#pipelines">Pipelines</a></li>
                 <li><a href="#clean-architecture">Clean Architecture</a></li>
                 <li><a href="#domain-driven-design">Domain-Driven Design (DDD)</a></li>
+                <li><a href="#cqrs">Command Query Responsibility Segregation (CQRS)</a></li>
             </ul>
         </nav>
         <article>
@@ -245,6 +246,61 @@
                     <dt>Ubiquitous Language</dt>
                     <dd>Shared terminology between developers and domain experts</dd>
                 </dl>
+            </section>
+            <section id="cqrs">
+                <h2>Command Query Responsibility Segregation (CQRS)</h2>
+                <p>An architectural pattern that separates data modification operations (commands) from data retrieval operations (queries).</p>
+                <h3>Core concepts</h3>
+                <dl>
+                    <dt>Command</dt>
+                    <dd>Represents an operation that changes state</dd>
+
+                    <dt>Query</dt>
+                    <dd>Represents an operation that retrieves data</dd>
+
+                    <dt>Command Handler</dt>
+                    <dd>Processes a command</dd>
+
+                    <dt>Query Handler</dt>
+                    <dd>Processes a query</dd>
+
+                    <dt>Command Model</dt>
+                    <dd>Model used for write operations</dd>
+
+                    <dt>Query Model</dt>
+                    <dd>Model used for read operations</dd>
+
+                    <dt>Read/Write Separation</dt>
+                    <dd>Independent handling of data modifications and retrieval</dd>
+                </dl>
+                <h3>Typical flow</h3>
+                <table style="font-family: monospace;">
+                    <tr>
+                        <td>Client</td>
+                    </tr>
+                    <tr>
+                        <td>│</td>
+                    </tr>
+                    <tr>
+                        <td>├────</td>
+                        <td>Command</td>
+                        <td>➜</td>
+                        <td>Command Handler</td>
+                        <td>➜</td>
+                        <td>Database</td>
+                    </tr>
+                    <tr>
+                        <td>│</td>
+                    </tr>
+                    <tr>
+                        <td>└────</td>
+                        <td>Query</td>
+                        <td>➜</td>
+                        <td>Query Handler</td>
+                        <td>➜</td>
+                        <td>Database</td>
+                    </tr>
+                </table>
             </section>
         </article>
     </main>

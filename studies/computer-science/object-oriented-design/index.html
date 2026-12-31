@@ -91,6 +91,7 @@
                 <li><a href="#domain-driven-design">Domain-Driven Design (DDD)</a></li>
                 <li><a href="#cqrs">Command Query Responsibility Segregation (CQRS)</a></li>
                 <li><a href="#mediator-pattern">Mediator Pattern</a></li>
+                <li><a href="#repository-pattern">Repository Pattern</a></li>
             </ul>
         </nav>
         <article>
@@ -327,6 +328,29 @@
                 </dl>
                 <h3>Typical flow</h3>
                 <p style="font-family: monospace;">Controller ➜ Mediator ➜ Request Handler ➜ Application Logic</p>
+            </section>
+            <section id="repository-pattern">
+                <h2>Repository Pattern</h2>
+                <p>A design pattern that abstracts data access and provides a collection-like interface for retrieving and persisting domain objects.</p>
+                <h3>Core concepts</h3>
+                <dl>
+                    <dt>Repository</dt>
+                    <dd>Abstraction for data access</dd>
+
+                    <dt>Repository Interface</dt>
+                    <dd>Defines data access operations</dd>
+
+                    <dt>Repository Implementation</dt>
+                    <dd>Implements data access logic</dd>
+
+                    <dt>Unit of Work</dt>
+                    <dd>Coordinates changes across multiple repositories</dd>
+
+                    <dt>Data Mapping</dt>
+                    <dd>Maps database records to domain objects</dd>
+                </dl>
+                <h3>Typical flow</h3>
+                <p style="font-family: monospace;">Controller ➜ Repository Interface ➜ Repository Implementation ➜ Database</p>
             </section>
         </article>
     </main>

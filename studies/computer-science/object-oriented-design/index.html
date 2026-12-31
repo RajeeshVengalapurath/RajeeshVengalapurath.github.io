@@ -90,6 +90,7 @@
                 <li><a href="#clean-architecture">Clean Architecture</a></li>
                 <li><a href="#domain-driven-design">Domain-Driven Design (DDD)</a></li>
                 <li><a href="#cqrs">Command Query Responsibility Segregation (CQRS)</a></li>
+                <li><a href="#mediator-pattern">Mediator Pattern</a></li>
             </ul>
         </nav>
         <article>
@@ -301,6 +302,31 @@
                         <td>Database</td>
                     </tr>
                 </table>
+            </section>
+            <section id="mediator-pattern">
+                <h2>Mediator Pattern</h2>
+                <p>A behavioral design pattern that centralizes communication between objects through a mediator, reducing direct dependencies between them.</p>
+                <h3>In ASP.NET Core (MediatR)</h3>
+                <p>A mediator dispatches commands and queries to their respective handlers without the sender needing to know the handler's implementation.</p>
+                <h3>Core concepts</h3>
+                <dl>
+                    <dt>Mediator</dt>
+                    <dd>Coordinates communication between components</dd>
+
+                    <dt>Request</dt>
+                    <dd>Message sent to the mediator</dd>
+
+                    <dt>Handler</dt>
+                    <dd>Processes a request</dd>
+
+                    <dt>Notification</dt>
+                    <dd>Message that can be handled by multiple handlers</dd>
+
+                    <dt>Pipeline Behavior</dt>
+                    <dd>Intercepts requests to execute cross-cutting logic</dd>
+                </dl>
+                <h3>Typical flow</h3>
+                <p style="font-family: monospace;">Controller 🠆 Mediator 🠆 Request Handler 🠆 Application Logic</p>
             </section>
         </article>
     </main>
